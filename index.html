@@ -3,392 +3,870 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Network Security Lab Internal Exam — Program-Wise Hub</title>
+  <title>CN & NS Lab External — Terminal Copy-Paste Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    /* Code syntax highlighting (dark & light) */
+    .tok-kw { color: #c084fc; font-weight: 500; }
+    .tok-type { color: #38bdf8; }
+    .tok-str { color: #4ade80; }
+    .tok-num { color: #fb923c; }
+    .tok-cmt { color: #64748b; font-style: italic; }
+    .tok-pre { color: #f472b6; }
+    .tok-fn { color: #60a5fa; }
+
+    html:not(.dark) .tok-kw { color: #7e22ce; }
+    html:not(.dark) .tok-type { color: #0369a1; }
+    html:not(.dark) .tok-str { color: #15803d; }
+    html:not(.dark) .tok-num { color: #c2410c; }
+    html:not(.dark) .tok-cmt { color: #64748b; }
+    html:not(.dark) .tok-pre { color: #be185d; }
+    html:not(.dark) .tok-fn { color: #1d4ed8; }
+
+    .code-table { border-collapse: collapse; width: 100%; }
+    .code-table td { padding: 0; vertical-align: top; }
+    .line-num {
+      user-select: none;
+      text-align: right;
+      padding-right: 14px !important;
+      padding-left: 12px !important;
+      width: 1%;
+      white-space: nowrap;
+      opacity: 0.45;
+      font-size: 0.78rem;
+      line-height: 1.55;
     }
-    code, pre, .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    /* Custom scrollbar for code blocks */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.6);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(71, 85, 105, 0.8);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 1);
-    }
-    .blank-input {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px dashed #38bdf8;
-      color: #38bdf8;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      outline: none;
-      transition: all 0.15s ease;
-    }
-    .blank-input:focus {
-      border-style: solid;
-      background: rgba(15, 23, 42, 1);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-    }
-    .blank-input.correct {
-      border-color: #22c55e;
-      border-style: solid;
-      color: #4ade80;
-      background: rgba(20, 83, 45, 0.35);
-    }
-    .blank-input.incorrect {
-      border-color: #ef4444;
-      border-style: solid;
-      color: #f87171;
-      background: rgba(127, 29, 29, 0.35);
+    .line-code {
+      white-space: pre;
+      padding-right: 16px !important;
+      font-size: 0.84rem;
+      line-height: 1.55;
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30">
+  <div class="flex flex-col h-screen overflow-hidden">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-indigo-600 text-white px-4 py-2.5 rounded-xl shadow-xl border border-indigo-400/30 flex items-center gap-2.5 text-sm font-medium">
-    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-    </svg>
-    <span id="toastMessage">Copied to clipboard!</span>
+    <!-- Top Header -->
+    <header class="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-4 py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle program list">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
+            &gt;_
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CN &amp; NS Lab External Hub</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">10 Programs (DES Excluded) &bull; Ready for Linux Terminal Copy-Paste</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="checklistBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span class="hidden sm:inline">Exam Checklist</span>
+          </button>
+
+          <button id="copyAllScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy All 10 Setup Script</span>
+          </button>
+
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex flex-1 min-h-0 max-w-7xl w-full mx-auto relative">
+
+      <!-- Mobile Backdrop -->
+      <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-30 lg:hidden"></div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="searchInput" type="text" placeholder="Search program, file, command..." class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div id="filterPills" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-filter="all" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-emerald-600 text-white">All (10)</button>
+            <button type="button" data-filter="cn" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">CN Lab (5)</button>
+            <button type="button" data-filter="ns" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">NS Lab (5)</button>
+          </div>
+        </div>
+
+        <nav id="programList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></nav>
+
+        <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] text-slate-500 dark:text-slate-400">
+          <div class="flex items-center justify-between">
+            <span>Tip: Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">/</kbd> to search</span>
+            <span class="font-mono text-emerald-600 dark:text-emerald-400">GCC &bull; JDK</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Panel -->
+      <main id="mainContent" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5"></main>
+    </div>
   </div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 font-bold text-white text-lg">
-          NS
-        </div>
+  <!-- Exam Checklist Modal -->
+  <div id="checklistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">NS Lab Internal Exam Hub</h1>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">6 Programs</span>
-          </div>
-          <p class="text-xs text-slate-400">Program-wise exact source code, live output simulator &amp; quick exam revision</p>
+          <h2 class="text-base font-bold">Linux Lab External Execution Checklist</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Part A commands &amp; two-terminal socket instructions</p>
         </div>
-      </div>
-
-      <!-- Progress & Global Actions -->
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/70 rounded-lg px-3 py-1.5">
-          <span class="text-xs text-slate-300 font-medium">Revised:</span>
-          <span id="progressText" class="text-xs font-bold text-indigo-400">0 / 6</span>
-          <div class="w-16 h-2 bg-slate-700 rounded-full overflow-hidden">
-            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
-          <button id="viewSingleBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-600 text-white shadow transition">
-            Program-Wise View
-          </button>
-          <button id="viewAllBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">
-            All Programs Sheet
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Filter & Search Bar -->
-  <section class="bg-slate-900/50 border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Language Filter Pills -->
-      <div class="flex items-center gap-1.5 flex-wrap" id="langFilterGroup">
-        <button type="button" data-lang="all" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">
-          All Programs (6)
-        </button>
-        <button type="button" data-lang="C" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-          C Programs (3)
-        </button>
-        <button type="button" data-lang="Java" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-          Java Programs (3)
+        <button id="closeChecklistBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-
-      <!-- Search Input & Copy All -->
-      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end min-w-[240px]">
-        <div class="relative flex-1 sm:w-64">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input id="searchInput" type="text" placeholder="Search program (e.g. RSA, DES, SHA, Caesar)..." class="w-full pl-9 pr-7 py-1.5 bg-slate-800/90 border border-slate-700 rounded-lg text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition" />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">✕</button>
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">CN Lab — Part A Commands &amp; Part B Programs</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Q.No</th>
+                  <th class="px-3 py-2 font-semibold">Part A Command</th>
+                  <th class="px-3 py-2 font-semibold">Part B Program</th>
+                  <th class="px-3 py-2 font-semibold">File(s)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="px-3 py-2 font-mono">1</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">ifconfig</td><td class="px-3 py-2">Bit Stuffing</td><td class="px-3 py-2 font-mono">bitstuffing.c</td></tr>
+                <tr><td class="px-3 py-2 font-mono">2</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">netstat</td><td class="px-3 py-2">Character Stuffing</td><td class="px-3 py-2 font-mono">charstuffing.c</td></tr>
+                <tr><td class="px-3 py-2 font-mono">3</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">arp -a</td><td class="px-3 py-2">Distance Vector Routing</td><td class="px-3 py-2 font-mono">distance.c</td></tr>
+                <tr><td class="px-3 py-2 font-mono">4</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">ping</td><td class="px-3 py-2">Iterative TCP Server – Employee Salary</td><td class="px-3 py-2 font-mono">server.c, client.c</td></tr>
+                <tr><td class="px-3 py-2 font-mono">5</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">finger</td><td class="px-3 py-2">Iterative UDP Server – Student Grade</td><td class="px-3 py-2 font-mono">gradeserver.c, gradeclient.c</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <button id="copyAllProgramsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 shrink-0">
-          <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-          </svg>
-          Copy All 6
-        </button>
-      </div>
-    </div>
-  </section>
 
-  <!-- Main Workspace Container -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
-
-    <!-- Program Selector Strip (Always visible in Program-Wise View) -->
-    <div id="programPillsContainer" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
-      <!-- Populated dynamically by JS -->
-    </div>
-
-    <!-- Empty Search State -->
-    <div id="emptySearchState" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center my-6">
-      <p class="text-slate-300 font-semibold text-base mb-1">No matching programs found</p>
-      <p class="text-slate-400 text-xs mb-4">Try clearing your search filter or switching the language tab.</p>
-      <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">
-        Show All 6 Programs
-      </button>
-    </div>
-
-    <!-- VIEW 1: SINGLE PROGRAM-WISE WORKBENCH -->
-    <div id="singleProgramView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Left/Main Column: Code Viewer & Practice Mode (7 cols) -->
-      <div class="lg:col-span-7 flex flex-col gap-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <!-- Program Header Bar -->
-          <div class="px-4 sm:px-5 py-4 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span id="activeProgNumber" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Program #1</span>
-                <span id="activeProgLangBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">C Program</span>
-                <span id="activeProgFile" class="text-xs font-mono text-slate-400">caesar.c</span>
-              </div>
-              <h2 id="activeProgTitle" class="text-lg sm:text-xl font-bold text-white mt-1">CAESAR CIPHER (c prog)</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="text-xs font-semibold text-sky-600 dark:text-sky-400">Program 4 (TCP — Port 5000)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Open <strong>2 terminals</strong>. Start server first:</p>
+            <div class="font-mono text-xs bg-slate-900 text-emerald-400 p-2 rounded-lg">
+              Terminal 1: ./server<br/>
+              Terminal 2: ./client
             </div>
-
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2 flex-wrap">
-              <button id="markRevisedBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5">
-                <span id="markRevisedIcon">○</span>
-                <span id="markRevisedText">Mark Revised</span>
-              </button>
-
-              <button id="copyActiveCodeBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                </svg>
-                <span>Copy Code</span>
-              </button>
-
-              <button id="downloadActiveCodeBtn" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition" title="Download Source File">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                </svg>
-              </button>
-            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Rates: DA 10%, HRA 20%, PF 12%.</p>
           </div>
 
-          <!-- Code Toolbar: Format Toggle, Line Numbers, Memorize Mode -->
-          <div class="px-4 sm:px-5 py-2.5 bg-slate-950/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-slate-400 font-medium">Code Style:</span>
-              <div class="inline-flex rounded-lg bg-slate-800/90 p-0.5 border border-slate-700">
-                <button id="fmtExactBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white transition">
-                  Exact PDF
-                </button>
-                <button id="fmtCleanBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-                  Indented
-                </button>
-                <button id="fmtPracticeBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-                  Fill-in-Blanks
-                </button>
-              </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="text-xs font-semibold text-violet-600 dark:text-violet-400">Program 5 (UDP — Port 8000)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Open <strong>2 terminals</strong>. Start server first:</p>
+            <div class="font-mono text-xs bg-slate-900 text-emerald-400 p-2 rounded-lg">
+              Terminal 1: ./gradeserver<br/>
+              Terminal 2: ./gradeclient
             </div>
-
-            <div class="flex items-center gap-3">
-              <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer select-none">
-                <input id="lineNumbersToggle" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-indigo-500 focus:ring-0" />
-                <span>Line #</span>
-              </label>
-              <span id="lineCountBadge" class="text-slate-400 font-mono">32 lines</span>
-            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Grades: &ge;60 A, 50–59 B, 35–49 C, &lt;35 D.</p>
           </div>
+        </div>
 
-          <!-- Fill-in-the-blanks Helper Bar (Visible only in Practice Mode) -->
-          <div id="practiceToolbar" class="hidden px-4 sm:px-5 py-2.5 bg-indigo-950/40 border-b border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="text-indigo-200">
-              <span class="font-semibold">Exam Memory Test:</span> Fill in the key formulas/functions from the PDF code.
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="checkBlanksBtn" type="button" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
-                Check Answers
-              </button>
-              <button id="revealBlanksBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
-                Reveal All
-              </button>
-              <button id="resetBlanksBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-                Reset
-              </button>
-            </div>
-          </div>
-
-          <!-- Code Display Container -->
-          <div id="codeDisplayArea" class="p-4 sm:p-5 bg-slate-950 overflow-x-auto text-sm leading-relaxed font-mono">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Prev / Next Navigation Footer -->
-          <div class="px-4 sm:px-5 py-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between">
-            <button id="prevProgBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
-              <span>← Previous Program</span>
-            </button>
-            <span id="progPositionIndicator" class="text-xs text-slate-400 font-medium">1 of 6</span>
-            <button id="nextProgBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
-              <span>Next Program →</span>
-            </button>
-          </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+          <div class="font-semibold">Quick Terminal Paste Tips</div>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Use <strong>Copy Terminal Command (<code>cat &lt;&lt; 'EOF'</code>)</strong> and paste directly into Linux terminal (<kbd class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 font-mono">Ctrl+Shift+V</kbd>) — it creates the file cleanly with zero indentation issues.</li>
+            <li>For Java programs (<code>SHA1.java</code> and <code>Main.java</code>), the filename must match the public class name exactly.</li>
+            <li>Use <code>127.0.0.1</code> when running server &amp; client on the same Linux machine. Press <kbd class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 font-mono">Ctrl+C</kbd> to stop an iterative server.</li>
+          </ul>
         </div>
       </div>
-
-      <!-- Right Column: Live Simulator, Execution Commands & Exam Viva Notes (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
-
-        <!-- Interactive Terminal Output Simulator -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <h3 class="text-sm font-bold text-white">Live Program Output Simulator</h3>
-            </div>
-            <button id="runSimBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1">
-              <span>▶ Run Program</span>
-            </button>
-          </div>
-
-          <div class="p-4 space-y-3">
-            <p class="text-xs text-slate-400">Test inputs below to see the exact console output produced by this program during your lab execution:</p>
-
-            <!-- Dynamic Simulator Inputs -->
-            <div id="simInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Populated by JS -->
-            </div>
-
-            <!-- Simulated Terminal Output Window -->
-            <div class="mt-3 rounded-xl bg-black/90 border border-slate-800 p-3.5 font-mono text-xs text-emerald-400 overflow-x-auto">
-              <div class="flex items-center justify-between text-[11px] text-slate-400 pb-2 mb-2 border-b border-slate-800/80">
-                <span id="simTerminalHeader">terminal — ./caesar</span>
-                <span>stdout</span>
-              </div>
-              <pre id="simOutputPre" class="whitespace-pre-wrap break-words leading-relaxed text-slate-100"></pre>
-            </div>
-          </div>
-        </div>
-
-        <!-- Compile & Run Terminal Commands -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Lab Terminal Compile &amp; Run</h3>
-            <button id="copyCompileCmdBtn" type="button" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">Copy Command</button>
-          </div>
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-cyan-300 overflow-x-auto">
-            <code id="compileCmdText">gcc caesar.c -o caesar &amp;&amp; ./caesar</code>
-          </div>
-        </div>
-
-        <!-- Key Formulas & Exam Checkpoints -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Exam Quick-Recall &amp; Key Logic</h3>
-          <div id="examNotesContainer" class="space-y-2 text-xs text-slate-200">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-      </div>
     </div>
+  </div>
 
-    <!-- VIEW 2: ALL PROGRAMS SHEET (Side-by-side / Printable / Quick Copy) -->
-    <div id="allProgramsView" class="hidden space-y-6">
-      <!-- Populated by JS -->
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-medium shadow-lg border border-slate-700 dark:border-emerald-500">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastMessage">Copied to clipboard!</span>
     </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-900/40 mt-10 py-4">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Source: Attached <strong class="text-slate-300">ns lab 2.pdf</strong> (Pages 1–5, all 6 programs verified verbatim)</span>
-      <span>Tip: Press <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-300 font-mono">→</kbd> to switch programs</span>
-    </div>
-  </footer>
+  </div>
 
   <script>
-    // =========================================================================
-    // 1. EXACT VERBATIM PROGRAM DATA FROM "ns lab 2.pdf" (Pages 1 to 5)
-    // =========================================================================
     const PROGRAMS = [
       {
-        id: 'caesar',
-        number: 1,
-        pdfPage: 1,
-        shortName: 'Caesar Cipher',
-        title: 'CAESAR CIPHER (c prog)',
-        language: 'C',
-        filename: 'caesar.c',
-        compileCmd: 'gcc caesar.c -o caesar && ./caesar',
-        exactCode: `#include <stdio.h>
+        id: 'bitstuffing',
+        num: '01',
+        category: 'cn',
+        categoryLabel: 'CN Lab',
+        title: 'Bit Stuffing',
+        partA: 'IFCONFIG',
+        lang: 'C',
+        aim: 'To implement Bit Stuffing in C.',
+        logic: 'Whenever five consecutive 1s occur in the input bit stream, the program automatically inserts a 0 after them.',
+        files: [
+          {
+            filename: 'bitstuffing.c',
+            label: 'bitstuffing.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 bitstuffing.c -o bitstuffing',
+            run: './bitstuffing',
+            sample: `Enter number of bits: 8
+Enter the bit stream (0s and 1s): 01111110
+
+Original Data : 01111110
+After Bit Stuffing : 011111010`,
+            code: `#include <stdio.h>
 #include <string.h>
-void encrypt(char text[], int shift)
+
+int main(void)
 {
- int i; shift = (shift % 26 + 26) % 26;
- for(i=0; text[i]!='\\0'; i++)
+    int n, i, count = 0, j = 0;
+    char data[1001], stuffed[1201];
+
+    printf("Enter number of bits: ");
+    if (scanf("%d", &n) != 1 || n <= 0 || n > 1000) {
+        printf("Invalid frame size.\\n");
+        return 1;
+    }
+
+    printf("Enter the bit stream (0s and 1s): ");
+    if (scanf("%1000s", data) != 1 || (int)strlen(data) != n) {
+        printf("Error: Number of bits does not match.\\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        if (data[i] != '0' && data[i] != '1') {
+            printf("Invalid bit stream.\\n");
+            return 1;
+        }
+
+        stuffed[j++] = data[i];
+
+        if (data[i] == '1') {
+            count++;
+            if (count == 5) {
+                stuffed[j++] = '0';
+                count = 0;
+            }
+        } else {
+            count = 0;
+        }
+    }
+
+    stuffed[j] = '\\0';
+
+    printf("\\nOriginal Data : %s", data);
+    printf("\\nAfter Bit Stuffing : %s\\n", stuffed);
+    return 0;
+}`
+          }
+        ]
+      },
+      {
+        id: 'charstuffing',
+        num: '02',
+        category: 'cn',
+        categoryLabel: 'CN Lab',
+        title: 'Character Stuffing',
+        partA: 'NETSTAT',
+        lang: 'C',
+        aim: 'To implement Character Stuffing and Destuffing.',
+        logic: 'Adds starting and ending delimiters around the data. Any occurrence of either delimiter inside the payload is duplicated during stuffing and removed during destuffing.',
+        files: [
+          {
+            filename: 'charstuffing.c',
+            label: 'charstuffing.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 charstuffing.c -o charstuffing',
+            run: './charstuffing',
+            sample: `Enter the data: MVSR
+Enter starting delimiter: $
+Enter ending delimiter: #
+
+Original Data : MVSR
+After Character Stuffing : $MVSR#
+After Character Destuffing : MVSR`,
+            code: `#include <stdio.h>
+#include <string.h>
+
+int main(void)
 {
- if(text[i]>='a' && text[i]<='z')
- text[i] = (text[i]-'a'+shift)%26+'a';
- else if(text[i]>='A' && text[i]<='Z')
- text[i] = (text[i]-'A'+shift)%26+'A';
-}
-}
-void decrypt(char text[], int shift)
-{ encrypt(text, 26-(shift%26)); }
-int main()
+    char data[500], stuffed[1002], destuffed[500];
+    char start, end;
+    int i, j = 0, k = 0;
+
+    printf("Enter the data: ");
+    if (scanf("%499s", data) != 1) {
+        printf("Invalid input.\\n");
+        return 1;
+    }
+
+    printf("Enter starting delimiter: ");
+    scanf(" %c", &start);
+    printf("Enter ending delimiter: ");
+    scanf(" %c", &end);
+
+    if (start == end) {
+        printf("Delimiters must be different.\\n");
+        return 1;
+    }
+
+    stuffed[j++] = start;
+
+    for (i = 0; data[i] != '\\0'; i++) {
+        stuffed[j++] = data[i];
+        if (data[i] == start || data[i] == end)
+            stuffed[j++] = data[i];
+    }
+
+    stuffed[j++] = end;
+    stuffed[j] = '\\0';
+
+    printf("\\nOriginal Data : %s", data);
+    printf("\\nAfter Character Stuffing : %s", stuffed);
+
+    /* Character destuffing */
+    for (i = 1; i < j - 1; i++) {
+        destuffed[k++] = stuffed[i];
+        if (stuffed[i] == start || stuffed[i] == end)
+            i++;
+    }
+
+    destuffed[k] = '\\0';
+    printf("\\nAfter Character Destuffing : %s\\n", destuffed);
+    return 0;
+}`
+          }
+        ]
+      },
+      {
+        id: 'distance',
+        num: '03',
+        category: 'cn',
+        categoryLabel: 'CN Lab',
+        title: 'Distance Vector Routing',
+        partA: 'ARP',
+        lang: 'C',
+        aim: 'To implement the Distance Vector Routing Protocol using the Bellman-Ford approach.',
+        logic: 'Each router iteratively compares the direct path with paths through neighboring routers (999 = no link) and keeps the minimum distance and next hop.',
+        files: [
+          {
+            filename: 'distance.c',
+            label: 'distance.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 distance.c -o distance',
+            run: './distance',
+            sample: `Enter number of routers: 3
+Enter cost matrix (999 for no link):
+0 2 7
+2 0 1
+7 1 0
+
+Routing Table for Router 1
+Destination\tNext Hop\tDistance
+1\t\t1\t\t0
+2\t\t2\t\t2
+3\t\t2\t\t3`,
+            code: `#include <stdio.h>
+
+#define MAX 20
+#define INF 999
+
+int main(void)
 {
- char text[100];
-int shift;
- printf("Enter a message to encrypt: ");
- fgets(text, sizeof(text), stdin);
- text[strcspn(text, "\\n")] = '\\0';
- printf("Enter shift amount: ");
-scanf("%d", &shift);
- encrypt(text, shift);
-printf("Encrypted message: %s\\n", text);
- decrypt(text, shift);
-printf("Decrypted message: %s\\n", text);
-return 0;
-}`,
-        cleanCode: `#include <stdio.h>
+    int cost[MAX][MAX], dist[MAX][MAX], next[MAX][MAX];
+    int n, i, j, k, changed;
+
+    printf("Enter number of routers: ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX) {
+        printf("Invalid number of routers.\\n");
+        return 1;
+    }
+
+    printf("Enter cost matrix (999 for no link):\\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            if (scanf("%d", &cost[i][j]) != 1 ||
+                cost[i][j] < 0 || cost[i][j] > INF) {
+                printf("Invalid cost.\\n");
+                return 1;
+            }
+            if (i == j)
+                cost[i][j] = 0;
+
+            dist[i][j] = cost[i][j];
+            next[i][j] = (i == j) ? i : j;
+        }
+    }
+
+    /* Distance Vector updates */
+    do {
+        changed = 0;
+        for (i = 0; i < n; i++) {
+            for (j = 0; j < n; j++) {
+                for (k = 0; k < n; k++) {
+                    if (dist[i][k] != INF && dist[k][j] != INF &&
+                        dist[i][j] > dist[i][k] + dist[k][j]) {
+                        dist[i][j] = dist[i][k] + dist[k][j];
+                        next[i][j] = next[i][k];
+                        changed = 1;
+                    }
+                }
+            }
+        }
+    } while (changed);
+
+    /* Display routing tables */
+    for (i = 0; i < n; i++) {
+        printf("\\nRouting Table for Router %d\\n", i + 1);
+        printf("Destination\\tNext Hop\\tDistance\\n");
+        for (j = 0; j < n; j++) {
+            printf("%d\\t\\t", j + 1);
+            if (dist[i][j] == INF)
+                printf("-\\t\\tINF\\n");
+            else
+                printf("%d\\t\\t%d\\n", next[i][j] + 1, dist[i][j]);
+        }
+    }
+    return 0;
+}`
+          }
+        ]
+      },
+      {
+        id: 'tcp-salary',
+        num: '04',
+        category: 'cn',
+        categoryLabel: 'CN Lab',
+        title: 'Iterative TCP Server & Client (Employee Salary)',
+        partA: 'PING',
+        lang: 'C (2 Files)',
+        aim: 'To receive an employee’s basic salary over TCP on port 5000, print it on the server, compute DA (10%), HRA (20%), PF (12%), Gross & Net salary, and send details back to the client.',
+        logic: 'Start server.c in Terminal 1 first, then run client.c in Terminal 2. Uses SOCK_STREAM on 127.0.0.1:5000.',
+        files: [
+          {
+            filename: 'server.c',
+            label: '4(A) server.c — Terminal 1',
+            terminalNote: 'Run this in Terminal 1 FIRST',
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 server.c -o server',
+            run: './server',
+            sample: `Employee Salary Server is running...
+Waiting for clients on port 5000...
+
+Client connected.
+Server received Basic Salary: 20000.00
+Salary details sent to client.`,
+            code: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+#define PORT 5000
+#define BUFFER_SIZE 1024
+
+int main(void)
+{
+    int server_fd, client_fd;
+    struct sockaddr_in server_addr, client_addr;
+    socklen_t addr_len;
+    char buffer[BUFFER_SIZE], result[BUFFER_SIZE];
+    double basic, da, hra, pf, gross, net;
+    ssize_t n;
+
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd < 0) {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    int opt = 1;
+    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+
+    memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_addr.s_addr = INADDR_ANY;
+    server_addr.sin_port = htons(PORT);
+
+    if (bind(server_fd, (struct sockaddr *)&server_addr,
+             sizeof(server_addr)) < 0) {
+        perror("Bind failed");
+        close(server_fd);
+        return 1;
+    }
+
+    if (listen(server_fd, 5) < 0) {
+        perror("Listen failed");
+        close(server_fd);
+        return 1;
+    }
+
+    printf("Employee Salary Server is running...\\n");
+    printf("Waiting for clients on port %d...\\n", PORT);
+
+    /* Iterative TCP server */
+    while (1) {
+        addr_len = sizeof(client_addr);
+        client_fd = accept(server_fd, (struct sockaddr *)&client_addr,
+                           &addr_len);
+        if (client_fd < 0) {
+            perror("Accept failed");
+            continue;
+        }
+
+        n = recv(client_fd, buffer, sizeof(buffer) - 1, 0);
+        if (n <= 0) {
+            printf("Client disconnected or receive failed.\\n");
+            close(client_fd);
+            continue;
+        }
+        buffer[n] = '\\0';
+
+        char *endptr;
+        basic = strtod(buffer, &endptr);
+        while (*endptr == ' ' || *endptr == '\\n' || *endptr == '\\r' ||
+               *endptr == '\\t')
+            endptr++;
+
+        if (endptr == buffer || *endptr != '\\0' ||
+            basic < 0.0 || basic > 1000000000.0) {
+            snprintf(result, sizeof(result), "Invalid salary entered.");
+            send(client_fd, result, strlen(result), 0);
+            close(client_fd);
+            continue;
+        }
+
+        printf("\\nClient connected.\\n");
+        printf("Server received Basic Salary: %.2f\\n", basic);
+
+        da = basic * 0.10;
+        hra = basic * 0.20;
+        pf = basic * 0.12;
+        gross = basic + da + hra;
+        net = gross - pf;
+
+        snprintf(result, sizeof(result),
+                 "\\nEMPLOYEE SALARY DETAILS\\n"
+                 "Basic Salary : %.2f\\n"
+                 "DA (10%%)     : %.2f\\n"
+                 "HRA (20%%)    : %.2f\\n"
+                 "PF (12%%)     : %.2f\\n"
+                 "Gross Salary : %.2f\\n"
+                 "Net Salary   : %.2f\\n",
+                 basic, da, hra, pf, gross, net);
+
+        send(client_fd, result, strlen(result), 0);
+        printf("Salary details sent to client.\\n");
+        close(client_fd);
+    }
+
+    close(server_fd);
+    return 0;
+}`
+          },
+          {
+            filename: 'client.c',
+            label: '4(B) client.c — Terminal 2',
+            terminalNote: 'Run this in Terminal 2 AFTER starting ./server',
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 client.c -o client',
+            run: './client',
+            sample: `Enter Basic Salary: 20000
+
+Employee Salary Details:
+EMPLOYEE SALARY DETAILS
+Basic Salary : 20000.00
+DA (10%)     : 2000.00
+HRA (20%)    : 4000.00
+PF (12%)     : 2400.00
+Gross Salary : 26000.00
+Net Salary   : 23600.00`,
+            code: `#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+#define PORT 5000
+#define BUFFER_SIZE 1024
+
+int main(void)
+{
+    int sockfd;
+    struct sockaddr_in server_addr;
+    char buffer[100], result[BUFFER_SIZE];
+    ssize_t n;
+
+    sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    if (sockfd < 0) {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(PORT);
+
+    if (inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr) != 1) {
+        printf("Invalid IP address.\\n");
+        close(sockfd);
+        return 1;
+    }
+
+    if (connect(sockfd, (struct sockaddr *)&server_addr,
+                sizeof(server_addr)) < 0) {
+        perror("Connect failed");
+        close(sockfd);
+        return 1;
+    }
+
+    printf("Enter Basic Salary: ");
+    if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
+        close(sockfd);
+        return 1;
+    }
+
+    if (send(sockfd, buffer, strlen(buffer), 0) < 0) {
+        perror("Send failed");
+        close(sockfd);
+        return 1;
+    }
+
+    n = recv(sockfd, result, sizeof(result) - 1, 0);
+    if (n > 0) {
+        result[n] = '\\0';
+        printf("\\nEmployee Salary Details:\\n%s", result);
+    } else {
+        printf("No response from server.\\n");
+    }
+
+    close(sockfd);
+    return 0;
+}`
+          }
+        ]
+      },
+      {
+        id: 'udp-grade',
+        num: '05',
+        category: 'cn',
+        categoryLabel: 'CN Lab',
+        title: 'Iterative UDP Server & Client (Student Grade)',
+        partA: 'FINGER',
+        lang: 'C (2 Files)',
+        aim: 'To receive a student’s percentage using connectionless UDP on port 8000, calculate the grade (A: >=60, B: 50–59, C: 35–49, D: <35), and reply to the client.',
+        logic: 'Start gradeserver.c in Terminal 1 first, then run gradeclient.c in Terminal 2. Uses SOCK_DGRAM with recvfrom() and sendto().',
+        files: [
+          {
+            filename: 'gradeserver.c',
+            label: '5(A) gradeserver.c — Terminal 1',
+            terminalNote: 'Run this in Terminal 1 FIRST',
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 gradeserver.c -o gradeserver',
+            run: './gradeserver',
+            sample: `UDP Student Grade Server Started...
+Server received percentage: 80`,
+            code: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+#define PORT 8000
+
+int main(void)
+{
+    int sockfd, percentage;
+    struct sockaddr_in server_addr, client_addr;
+    socklen_t client_len;
+    char buffer[100], result[100];
+    ssize_t n;
+
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd < 0) {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_addr.s_addr = INADDR_ANY;
+    server_addr.sin_port = htons(PORT);
+
+    if (bind(sockfd, (struct sockaddr *)&server_addr,
+             sizeof(server_addr)) < 0) {
+        perror("Bind failed");
+        close(sockfd);
+        return 1;
+    }
+
+    printf("UDP Student Grade Server Started...\\n");
+
+    /* Iterative UDP server */
+    while (1) {
+        client_len = sizeof(client_addr);
+        n = recvfrom(sockfd, buffer, sizeof(buffer) - 1, 0,
+                     (struct sockaddr *)&client_addr, &client_len);
+        if (n < 0) {
+            perror("Receive failed");
+            continue;
+        }
+        buffer[n] = '\\0';
+        printf("Server received percentage: %s\\n", buffer);
+
+        char *endptr;
+        long value = strtol(buffer, &endptr, 10);
+        while (*endptr == ' ' || *endptr == '\\n' || *endptr == '\\r' ||
+               *endptr == '\\t')
+            endptr++;
+
+        if (endptr == buffer || *endptr != '\\0' || value < 0 || value > 100) {
+            snprintf(result, sizeof(result),
+                     "Invalid percentage. Enter 0 to 100.");
+        } else {
+            percentage = (int)value;
+            if (percentage >= 60)
+                snprintf(result, sizeof(result), "YOU HAVE PASSED IN A GRADE");
+            else if (percentage >= 50)
+                snprintf(result, sizeof(result), "YOU HAVE PASSED IN B GRADE");
+            else if (percentage >= 35)
+                snprintf(result, sizeof(result), "YOU HAVE PASSED IN C GRADE");
+            else
+                snprintf(result, sizeof(result), "YOU HAVE PASSED IN D GRADE");
+        }
+
+        if (sendto(sockfd, result, strlen(result) + 1, 0,
+                   (struct sockaddr *)&client_addr, client_len) < 0)
+            perror("Send failed");
+    }
+
+    close(sockfd);
+    return 0;
+}`
+          },
+          {
+            filename: 'gradeclient.c',
+            label: '5(B) gradeclient.c — Terminal 2',
+            terminalNote: 'Run this in Terminal 2 AFTER starting ./gradeserver',
+            lang: 'c',
+            compile: 'gcc -Wall -Wextra -std=c11 gradeclient.c -o gradeclient',
+            run: './gradeclient',
+            sample: `Enter Student Percentage: 80
+
+Student Grade: YOU HAVE PASSED IN A GRADE`,
+            code: `#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+#define PORT 8000
+#define BUFFER_SIZE 100
+
+int main(void)
+{
+    int sockfd;
+    struct sockaddr_in server_addr;
+    socklen_t server_len;
+    char percentage[BUFFER_SIZE], result[BUFFER_SIZE];
+    ssize_t n;
+
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd < 0) {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(PORT);
+
+    if (inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr) != 1) {
+        printf("Invalid IP address.\\n");
+        close(sockfd);
+        return 1;
+    }
+
+    printf("Enter Student Percentage: ");
+    if (fgets(percentage, sizeof(percentage), stdin) == NULL) {
+        close(sockfd);
+        return 1;
+    }
+
+    server_len = sizeof(server_addr);
+    if (sendto(sockfd, percentage, strlen(percentage), 0,
+               (struct sockaddr *)&server_addr, server_len) < 0) {
+        perror("Send failed");
+        close(sockfd);
+        return 1;
+    }
+
+    n = recvfrom(sockfd, result, sizeof(result) - 1, 0,
+                 (struct sockaddr *)&server_addr, &server_len);
+    if (n < 0) {
+        perror("Receive failed");
+        close(sockfd);
+        return 1;
+    }
+
+    result[n] = '\\0';
+    printf("\\nStudent Grade: %s\\n", result);
+    close(sockfd);
+    return 0;
+}`
+          }
+        ]
+      },
+      {
+        id: 'caesar',
+        num: '06',
+        category: 'ns',
+        categoryLabel: 'NS Lab',
+        title: 'Caesar Cipher',
+        partA: null,
+        lang: 'C',
+        aim: 'To encrypt and decrypt a message using the Caesar Cipher substitution technique.',
+        logic: 'Shifts each alphabetic character (a–z, A–Z) forward by the shift key modulo 26 for encryption, and by 26 - (shift % 26) for decryption.',
+        files: [
+          {
+            filename: 'caesar.c',
+            label: 'caesar.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc caesar.c -o caesar',
+            run: './caesar',
+            sample: `Enter a message to encrypt: Hello World
+Enter shift amount: 3
+Encrypted message: Khoor Zruog
+Decrypted message: Hello World`,
+            code: `#include <stdio.h>
 #include <string.h>
 
 void encrypt(char text[], int shift)
@@ -423,65 +901,42 @@ int main()
     decrypt(text, shift);
     printf("Decrypted message: %s\\n", text);
     return 0;
-}`,
-        blanks: [
-          { token: "(shift % 26 + 26) % 26", hint: "normalize shift" },
-          { token: "(text[i]-'a'+shift)%26+'a'", hint: "lowercase shift formula" },
-          { token: "26-(shift%26)", hint: "reverse shift for decrypt" },
-          { token: "strcspn(text, \"\\n\")", hint: "strip newline" }
-        ],
-        notes: [
-          "Headers required: <stdio.h> and <string.h> (for strcspn).",
-          "Encryption formula: (text[i] - 'a' + shift) % 26 + 'a' for lowercase and 'A' for uppercase.",
-          "Decryption reuses encrypt() by passing 26 - (shift % 26) as the shift value.",
-          "fgets() reads spaces safely, and text[strcspn(text, \"\\n\")] = '\\0' removes the trailing newline."
-        ],
-        simFields: [
-          { id: 'msg', label: 'Message to encrypt', type: 'text', defaultValue: 'HelloWorld' },
-          { id: 'shift', label: 'Shift amount', type: 'number', defaultValue: '3' }
+}`
+          }
         ]
       },
       {
         id: 'diffie',
-        number: 2,
-        pdfPage: 2,
-        shortName: 'Diffie-Hellman',
-        title: 'DIFFIE HELLMAN (c prog)',
-        language: 'C',
-        filename: 'diffie_hellman.c',
-        compileCmd: 'gcc diffie_hellman.c -o diffie_hellman && ./diffie_hellman',
-        exactCode: `#include <stdio.h>
-int power(int a, int b, int p)
-{
- int result = 1, i;
- for(i=0; i<b; i++)
- result = (result * a) % p;
- return result;
-}
-int main()
-{
- int p, g, a, b, x, y, ka, kb;
- printf("Enter prime number p: ");
- scanf("%d", &p);
- printf("Enter primitive root g: ");
- scanf("%d", &g);
- printf("Enter private key of User A: ");
- scanf("%d", &a);
- printf("Enter private key of User B: ");
- scanf("%d", &b);
- x = power(g, a, p);
- y = power(g, b, p);
- printf("\\nPublic key of User A: %d", x);
- printf("\\nPublic key of User B: %d", y);
- printf("\\n\\nUser A sends public key %d to User B", x);
- printf("\\nUser B sends public key %d to User A", y);
- ka = power(y, a, p);
- kb = power(x, b, p);
- printf("\\n\\nSecret key of User A: %d", ka);
- printf("\\nSecret key of User B: %d\\n", kb);
- return 0;
-}`,
-        cleanCode: `#include <stdio.h>
+        num: '07',
+        category: 'ns',
+        categoryLabel: 'NS Lab',
+        title: 'Diffie-Hellman Key Exchange',
+        partA: null,
+        lang: 'C',
+        aim: 'To implement the Diffie-Hellman key exchange algorithm between User A and User B.',
+        logic: 'Computes public keys x = g^a mod p and y = g^b mod p, exchanges them, and derives the identical shared secret key ka = y^a mod p and kb = x^b mod p.',
+        files: [
+          {
+            filename: 'diffie.c',
+            label: 'diffie.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc diffie.c -o diffie',
+            run: './diffie',
+            sample: `Enter prime number p: 23
+Enter primitive root g: 5
+Enter private key of User A: 6
+Enter private key of User B: 15
+
+Public key of User A: 8
+Public key of User B: 19
+
+User A sends public key 8 to User B
+User B sends public key 19 to User A
+
+Secret key of User A: 2
+Secret key of User B: 2`,
+            code: `#include <stdio.h>
 
 int power(int a, int b, int p)
 {
@@ -502,64 +957,42 @@ int main()
     scanf("%d", &a);
     printf("Enter private key of User B: ");
     scanf("%d", &b);
-
     x = power(g, a, p);
     y = power(g, b, p);
-
     printf("\\nPublic key of User A: %d", x);
     printf("\\nPublic key of User B: %d", y);
     printf("\\n\\nUser A sends public key %d to User B", x);
     printf("\\nUser B sends public key %d to User A", y);
-
     ka = power(y, a, p);
     kb = power(x, b, p);
-
     printf("\\n\\nSecret key of User A: %d", ka);
     printf("\\nSecret key of User B: %d\\n", kb);
     return 0;
-}`,
-        blanks: [
-          { token: "result = (result * a) % p;", hint: "modular exponentiation step" },
-          { token: "x = power(g, a, p);", hint: "User A public key" },
-          { token: "y = power(g, b, p);", hint: "User B public key" },
-          { token: "ka = power(y, a, p);", hint: "User A shared secret" },
-          { token: "kb = power(x, b, p);", hint: "User B shared secret" }
-        ],
-        notes: [
-          "Only requires <stdio.h>. Modular exponentiation function power(a, b, p) computes (a^b) mod p.",
-          "Public keys: x = g^a mod p (User A) and y = g^b mod p (User B).",
-          "Shared secret keys: ka = y^a mod p and kb = x^b mod p. Both ka and kb evaluate to the exact same value!",
-          "Sample test input: p = 23, g = 9, a = 4, b = 3 → x = 6, y = 16, Secret key ka = kb = 9."
-        ],
-        simFields: [
-          { id: 'p', label: 'Prime number (p)', type: 'number', defaultValue: '23' },
-          { id: 'g', label: 'Primitive root (g)', type: 'number', defaultValue: '9' },
-          { id: 'a', label: 'Private key User A (a)', type: 'number', defaultValue: '4' },
-          { id: 'b', label: 'Private key User B (b)', type: 'number', defaultValue: '3' }
+}`
+          }
         ]
       },
       {
         id: 'sha1',
-        number: 3,
-        pdfPage: 3,
-        shortName: 'SHA-1 Digest',
-        title: 'SHA 1 (java prog)',
-        language: 'Java',
-        filename: 'SHA1.java',
-        compileCmd: 'javac SHA1.java && java SHA1',
-        exactCode: `import java.security.*; import java.util.Scanner;
-public class SHA1 {
- public static void main(String[] args) { try {
- Scanner sc = new Scanner(System.in);
- System.out.print("Enter text: "); String input = sc.nextLine();
- MessageDigest md = MessageDigest.getInstance("SHA-1");
- byte[] hash = md.digest(input.getBytes()); System.out.print("SHA-1 Hash: ");
- for (byte b : hash)
- System.out.printf("%02X", b & 0xff);
- System.out.println();sc.close();
- } catch (Exception e) {
- System.out.println("Exception: " + e); } } }`,
-        cleanCode: `import java.security.*;
+        num: '08',
+        category: 'ns',
+        categoryLabel: 'NS Lab',
+        title: 'SHA-1 Hash Generator',
+        partA: null,
+        lang: 'Java',
+        aim: 'To compute the SHA-1 message digest (160-bit hexadecimal hash) of an input string in Java.',
+        logic: 'Uses java.security.MessageDigest with "SHA-1" and prints each byte formatted as two uppercase hex digits (%02X). File must be saved as SHA1.java.',
+        files: [
+          {
+            filename: 'SHA1.java',
+            label: 'SHA1.java',
+            terminalNote: 'Class name is public class SHA1 — file must be SHA1.java',
+            lang: 'java',
+            compile: 'javac SHA1.java',
+            run: 'java SHA1',
+            sample: `Enter text: hello
+SHA-1 Hash: AAF4C61DDCC5E8A2DABEDE0F3B482CD9AEA9434D`,
+            code: `import java.security.*;
 import java.util.Scanner;
 
 public class SHA1 {
@@ -579,134 +1012,34 @@ public class SHA1 {
             System.out.println("Exception: " + e);
         }
     }
-}`,
-        blanks: [
-          { token: "MessageDigest.getInstance(\"SHA-1\")", hint: "get SHA-1 digest instance" },
-          { token: "md.digest(input.getBytes())", hint: "compute hash bytes" },
-          { token: "\"%02X\", b & 0xff", hint: "uppercase hex format per byte" }
-        ],
-        notes: [
-          "Class name is SHA1 — save file as SHA1.java.",
-          "Uses java.security.MessageDigest.getInstance(\"SHA-1\") to generate a 160-bit (20-byte / 40-hex-character) hash.",
-          "Prints each byte in uppercase hexadecimal using System.out.printf(\"%02X\", b & 0xff)."
-        ],
-        simFields: [
-          { id: 'text', label: 'Enter text', type: 'text', defaultValue: 'hello' }
-        ]
-      },
-      {
-        id: 'des',
-        number: 4,
-        pdfPage: 3,
-        shortName: 'DES Crypto',
-        title: 'DES (java prog)',
-        language: 'Java',
-        filename: 'Main.java',
-        compileCmd: 'javac Main.java && java Main',
-        exactCode: `import javax.crypto.*; import java.util.*;
-import javax.crypto.spec.SecretKeySpec;
-class Main {
- static byte[] encrypt(byte[] key, byte[] data) throws Exception {
- Cipher c = Cipher.getInstance("DES");
- c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, "DES")); return c.doFinal(data); }
- static byte[] decrypt(byte[] key, byte[] data) throws Exception {
- Cipher c = Cipher.getInstance("DES");
- c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "DES")); return c.doFinal(data); }
- public static void main(String[] args) throws Exception {
- Scanner sc = new Scanner(System.in); System.out.print("Enter message: ");
- String msg = sc.nextLine(); System.out.print("Enter 8-character key: ");
- String k = sc.nextLine(); byte[] key = k.getBytes();
- byte[] enc = encrypt(key, msg.getBytes());
- System.out.println("Encrypted message: " + Base64.getEncoder().encodeToString(enc));
- byte[] dec = decrypt(key, enc);
- System.out.println("Decrypted message: " + new String(dec)); sc.close(); } }`,
-        cleanCode: `import javax.crypto.*;
-import java.util.*;
-import javax.crypto.spec.SecretKeySpec;
-
-class Main {
-    static byte[] encrypt(byte[] key, byte[] data) throws Exception {
-        Cipher c = Cipher.getInstance("DES");
-        c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, "DES"));
-        return c.doFinal(data);
-    }
-
-    static byte[] decrypt(byte[] key, byte[] data) throws Exception {
-        Cipher c = Cipher.getInstance("DES");
-        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "DES"));
-        return c.doFinal(data);
-    }
-
-    public static void main(String[] args) throws Exception {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter message: ");
-        String msg = sc.nextLine();
-        System.out.print("Enter 8-character key: ");
-        String k = sc.nextLine();
-        byte[] key = k.getBytes();
-        byte[] enc = encrypt(key, msg.getBytes());
-        System.out.println("Encrypted message: " + Base64.getEncoder().encodeToString(enc));
-        byte[] dec = decrypt(key, enc);
-        System.out.println("Decrypted message: " + new String(dec));
-        sc.close();
-    }
-}`,
-        blanks: [
-          { token: "Cipher.getInstance(\"DES\")", hint: "create DES cipher" },
-          { token: "new SecretKeySpec(key, \"DES\")", hint: "wrap 8-byte key" },
-          { token: "Base64.getEncoder().encodeToString(enc)", hint: "encode encrypted bytes" }
-        ],
-        notes: [
-          "Imports required: javax.crypto.*, java.util.*, and javax.crypto.spec.SecretKeySpec.",
-          "IMPORTANT during lab execution: The key MUST be exactly 8 characters (64 bits) long (e.g., 12345678 or secret88), otherwise DES throws InvalidKeyException.",
-          "encrypt() uses Cipher.ENCRYPT_MODE and decrypt() uses Cipher.DECRYPT_MODE, both calling c.doFinal(data)."
-        ],
-        simFields: [
-          { id: 'msg', label: 'Enter message', type: 'text', defaultValue: 'Confidential' },
-          { id: 'key', label: 'Enter 8-character key', type: 'text', defaultValue: '12345678' }
+}`
+          }
         ]
       },
       {
         id: 'rsa',
-        number: 5,
-        pdfPage: 4,
-        shortName: 'RSA Algorithm',
-        title: 'RSA (c prog)',
-        language: 'C',
-        filename: 'rsa.c',
-        compileCmd: 'gcc rsa.c -o rsa && ./rsa',
-        exactCode: `#include <stdio.h>
-#include <string.h>
-int p = 17, q = 19, n, phi, e = 5, d;
-char msg[100];
-int power(int a, int b, int n)
-{
- int r = 1, i;
- for (i = 0; i < b; i++)
- r = (r * a) % n;
- return r; }
-void check()
-{ d = 1;
- while ((d * e) % phi != 1)
- d++; }
-void encrypt()
-{ int i; printf("Encrypted message: ");
- for (i = 0; msg[i] != '\\0' && msg[i] != '\\n'; i++)
- printf("%d ", power((unsigned char)msg[i], e, n));
- printf("\\n"); }
-void decrypt()
-{ int i, c, m; printf("Decrypted message: ");
- for (i = 0; msg[i] != '\\0' && msg[i] != '\\n'; i++)
- { c = power((unsigned char)msg[i], e, n);
- m = power(c, d, n); printf("%c", m); }
- printf("\\n"); }
-int main()
-{ n = p * q; phi = (p - 1) * (q - 1); check();
- printf("Public Key: {%d, %d}\\n", e, n);
- printf("Private Key: {%d, %d}\\n", d, n);
- printf("Enter message: "); fgets(msg, sizeof(msg), stdin);
- encrypt(); decrypt(); return 0; }`,
-        cleanCode: `#include <stdio.h>
+        num: '09',
+        category: 'ns',
+        categoryLabel: 'NS Lab',
+        title: 'RSA Encryption & Decryption',
+        partA: null,
+        lang: 'C',
+        aim: 'To implement RSA public-key encryption and decryption in C.',
+        logic: 'Uses p = 17, q = 19, n = 323, phi = 288, e = 5, computes private exponent d such that (d * e) % phi == 1, then encrypts and decrypts each character of the message.',
+        files: [
+          {
+            filename: 'rsa.c',
+            label: 'rsa.c',
+            terminalNote: null,
+            lang: 'c',
+            compile: 'gcc rsa.c -o rsa',
+            run: './rsa',
+            sample: `Public Key: {5, 323}
+Private Key: {173, 323}
+Enter message: HI
+Encrypted message: 25 270
+Decrypted message: HI`,
+            code: `#include <stdio.h>
 #include <string.h>
 
 int p = 17, q = 19, n, phi, e = 5, d;
@@ -761,61 +1094,31 @@ int main()
     encrypt();
     decrypt();
     return 0;
-}`,
-        blanks: [
-          { token: "while ((d * e) % phi != 1)", hint: "find modular inverse d" },
-          { token: "power((unsigned char)msg[i], e, n)", hint: "encrypt character" },
-          { token: "m = power(c, d, n);", hint: "decrypt cipher c" },
-          { token: "phi = (p - 1) * (q - 1);", hint: "Euler totient phi" }
-        ],
-        notes: [
-          "Hardcoded parameters in PDF: p = 17, q = 19, e = 5 → n = 323, phi = 288, and check() finds d = 173.",
-          "Public Key printed is {5, 323} and Private Key printed is {173, 323}.",
-          "Each character is encrypted as c = (msg[i]^e) mod n and decrypted as m = (c^d) mod n."
-        ],
-        simFields: [
-          { id: 'msg', label: 'Enter message', type: 'text', defaultValue: 'HELLO' }
+}`
+          }
         ]
       },
       {
         id: 'md5',
-        number: 6,
-        pdfPage: 5,
-        shortName: 'MD5 Digest',
-        title: 'MD5 (java prog)',
-        language: 'Java',
-        filename: 'Main.java',
-        compileCmd: 'javac Main.java && java Main',
-        exactCode: `import java.math.BigInteger;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Scanner;
-public class Main {
- public static void main(String[] args) {
- Scanner sc = new Scanner(System.in);
- System.out.print("Enter text: ");
- String input = sc.nextLine();
- System.out.println("MD5 Hash: " + md5(input));
- sc.close();
- }
- public static String md5(String input) {
- if (input == null)
- return null;
- try {
- MessageDigest digest = MessageDigest.getInstance("MD5");
- byte[] hash = digest.digest(input.getBytes());
- String result = new BigInteger(1, hash).toString(16);
- while (result.length() < 32)
- result = "0" + result;
- return result;
- }
- catch (NoSuchAlgorithmException e) {
- e.printStackTrace();
- return null;
- }
- }
-}`,
-        cleanCode: `import java.math.BigInteger;
+        num: '10',
+        category: 'ns',
+        categoryLabel: 'NS Lab',
+        title: 'MD5 Hash Generator',
+        partA: null,
+        lang: 'Java',
+        aim: 'To compute the 32-character hexadecimal MD5 hash of an input string in Java.',
+        logic: 'Uses MessageDigest.getInstance("MD5"), converts digest bytes with BigInteger(1, hash).toString(16), and left-pads with 0s to 32 hex chars. File must be saved as Main.java.',
+        files: [
+          {
+            filename: 'Main.java',
+            label: 'Main.java',
+            terminalNote: 'Class name is public class Main — file must be Main.java',
+            lang: 'java',
+            compile: 'javac Main.java',
+            run: 'java Main',
+            sample: `Enter text: hello
+MD5 Hash: 5d41402abc4b2a76b9719d911017c592`,
+            code: `import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
@@ -845,301 +1148,83 @@ public class Main {
             return null;
         }
     }
-}`,
-        blanks: [
-          { token: "MessageDigest.getInstance(\"MD5\")", hint: "get MD5 instance" },
-          { token: "new BigInteger(1, hash).toString(16)", hint: "convert hash bytes to hex string" },
-          { token: "while (result.length() < 32)", hint: "pad leading zeros to 32 hex chars" }
-        ],
-        notes: [
-          "Uses BigInteger(1, hash).toString(16) to convert the 16-byte MD5 digest into a lowercase hexadecimal string.",
-          "Pads with leading zeros while (result.length() < 32) to ensure a full 32-character hex output.",
-          "Compare with SHA-1: SHA-1 uses a for(byte b : hash) loop with printf(\"%02X\"), whereas MD5 uses BigInteger(1, hash).toString(16)."
-        ],
-        simFields: [
-          { id: 'text', label: 'Enter text', type: 'text', defaultValue: 'hello' }
+}`
+          }
         ]
       }
     ];
 
-    // =========================================================================
-    // 2. APPLICATION STATE & STORAGE
-    // =========================================================================
+    // App State
     const state = {
-      activeProgramId: 'caesar',
-      viewMode: 'single', // 'single' | 'all'
-      codeFormat: 'exact', // 'exact' | 'clean' | 'practice'
-      showLineNumbers: true,
-      langFilter: 'all', // 'all' | 'C' | 'Java'
-      searchQuery: '',
-      revisedIds: {}
+      selectedProgramId: PROGRAMS[0].id,
+      selectedFileIdx: 0,
+      filter: 'all',
+      search: '',
+      viewMode: 'source' // 'source' | 'terminal'
     };
 
-    function loadSavedProgress() {
-      try {
-        const raw = localStorage.getItem('ns_lab_revised_v1');
-        if (raw) {
-          state.revisedIds = JSON.parse(raw) || {};
-        }
-      } catch (e) {
-        state.revisedIds = {};
-      }
-    }
+    // DOM refs
+    const programListEl = document.getElementById('programList');
+    const mainContentEl = document.getElementById('mainContent');
+    const searchInputEl = document.getElementById('searchInput');
+    const filterPillsEl = document.getElementById('filterPills');
+    const sidebarEl = document.getElementById('sidebar');
+    const sidebarBackdropEl = document.getElementById('sidebarBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const checklistBtn = document.getElementById('checklistBtn');
+    const checklistModal = document.getElementById('checklistModal');
+    const closeChecklistBtn = document.getElementById('closeChecklistBtn');
+    const copyAllScriptBtn = document.getElementById('copyAllScriptBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toastMessage');
 
-    function saveProgress() {
-      try {
-        localStorage.setItem('ns_lab_revised_v1', JSON.stringify(state.revisedIds));
-      } catch (e) {
-        // Ignore storage errors in sandboxed frames
-      }
-    }
+    let toastTimer = null;
 
-    // =========================================================================
-    // 3. CRYPTO & SIMULATION HELPERS (True SHA-1, True MD5, Modular Math)
-    // =========================================================================
-    function modPow(base, exp, mod) {
-      if (mod === 0) return 0;
-      let r = 1;
-      let a = ((base % mod) + mod) % mod;
-      for (let i = 0; i < exp; i++) {
-        r = (r * a) % mod;
-      }
-      return r;
-    }
-
-    // Pure JS MD5 implementation (RFC 1321) so live simulator matches Java MD5 output
-    function computeMD5Hex(str) {
-      function rotateLeft(lValue, iShiftBits) {
-        return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits));
-      }
-      function addUnsigned(lX, lY) {
-        const lX8 = lX & 0x80000000;
-        const lY8 = lY & 0x80000000;
-        const lX4 = lX & 0x40000000;
-        const lY4 = lY & 0x40000000;
-        const lResult = (lX & 0x3fffffff) + (lY & 0x3fffffff);
-        if (lX4 & lY4) return lResult ^ 0x80000000 ^ lX8 ^ lY8;
-        if (lX4 | lY4) {
-          if (lResult & 0x40000000) return lResult ^ 0xc0000000 ^ lX8 ^ lY8;
-          else return lResult ^ 0x40000000 ^ lX8 ^ lY8;
-        } else {
-          return lResult ^ lX8 ^ lY8;
-        }
-      }
-      function F(x, y, z) { return (x & y) | (~x & z); }
-      function G(x, y, z) { return (x & z) | (y & ~z); }
-      function H(x, y, z) { return x ^ y ^ z; }
-      function I(x, y, z) { return y ^ (x | ~z); }
-      function FF(a, b, c, d, x, s, ac) {
-        a = addUnsigned(a, addUnsigned(addUnsigned(F(b, c, d), x), ac));
-        return addUnsigned(rotateLeft(a, s), b);
-      }
-      function GG(a, b, c, d, x, s, ac) {
-        a = addUnsigned(a, addUnsigned(addUnsigned(G(b, c, d), x), ac));
-        return addUnsigned(rotateLeft(a, s), b);
-      }
-      function HH(a, b, c, d, x, s, ac) {
-        a = addUnsigned(a, addUnsigned(addUnsigned(H(b, c, d), x), ac));
-        return addUnsigned(rotateLeft(a, s), b);
-      }
-      function II(a, b, c, d, x, s, ac) {
-        a = addUnsigned(a, addUnsigned(addUnsigned(I(b, c, d), x), ac));
-        return addUnsigned(rotateLeft(a, s), b);
-      }
-      function convertToWordArray(string) {
-        const utf8 = unescape(encodeURIComponent(string));
-        const lMessageLength = utf8.length;
-        const lNumberOfWordsTemp1 = lMessageLength + 8;
-        const lNumberOfWordsTemp2 = (lNumberOfWordsTemp1 - (lNumberOfWordsTemp1 % 64)) / 64;
-        const lNumberOfWords = (lNumberOfWordsTemp2 + 1) * 16;
-        const lWordArray = new Array(lNumberOfWords - 1).fill(0);
-        let lBytePosition = 0;
-        let lByteCount = 0;
-        while (lByteCount < lMessageLength) {
-          const lWordCount = (lByteCount - (lByteCount % 4)) / 4;
-          lBytePosition = (lByteCount % 4) * 8;
-          lWordArray[lWordCount] = (lWordArray[lWordCount] | (utf8.charCodeAt(lByteCount) << lBytePosition));
-          lByteCount++;
-        }
-        const lWordCount = (lByteCount - (lByteCount % 4)) / 4;
-        lBytePosition = (lByteCount % 4) * 8;
-        lWordArray[lWordCount] = lWordArray[lWordCount] | (0x80 << lBytePosition);
-        lWordArray[lNumberOfWords - 2] = lMessageLength << 3;
-        lWordArray[lNumberOfWords - 1] = lMessageLength >>> 29;
-        return lWordArray;
-      }
-      function wordToHex(lValue) {
-        let wordToHexValue = '';
-        for (let lCount = 0; lCount <= 3; lCount++) {
-          const lByte = (lValue >>> (lCount * 8)) & 255;
-          const temp = '0' + lByte.toString(16);
-          wordToHexValue += temp.substr(temp.length - 2, 2);
-        }
-        return wordToHexValue;
-      }
-      const x = convertToWordArray(str);
-      let a = 0x67452301, b = 0xefcdab89, c = 0x98badcfe, d = 0x10325476;
-      for (let k = 0; k < x.length; k += 16) {
-        const AA = a, BB = b, CC = c, DD = d;
-        a = FF(a, b, c, d, x[k + 0], 7, 0xd76aa478);
-        d = FF(d, a, b, c, x[k + 1], 12, 0xe8c7b756);
-        c = FF(c, d, a, b, x[k + 2], 17, 0x242070db);
-        b = FF(b, c, d, a, x[k + 3], 22, 0xc1bdceee);
-        a = FF(a, b, c, d, x[k + 4], 7, 0xf57c0faf);
-        d = FF(d, a, b, c, x[k + 5], 12, 0x4787c62a);
-        c = FF(c, d, a, b, x[k + 6], 17, 0xa8304613);
-        b = FF(b, c, d, a, x[k + 7], 22, 0xfd469501);
-        a = FF(a, b, c, d, x[k + 8], 7, 0x698098d8);
-        d = FF(d, a, b, c, x[k + 9], 12, 0x8b44f7af);
-        c = FF(c, d, a, b, x[k + 10], 17, 0xffff5bb1);
-        b = FF(b, c, d, a, x[k + 11], 22, 0x895cd7be);
-        a = FF(a, b, c, d, x[k + 12], 7, 0x6b901122);
-        d = FF(d, a, b, c, x[k + 13], 12, 0xfd987193);
-        c = FF(c, d, a, b, x[k + 14], 17, 0xa679438e);
-        b = FF(b, c, d, a, x[k + 15], 22, 0x49b40821);
-        a = GG(a, b, c, d, x[k + 1], 5, 0xf61e2562);
-        d = GG(d, a, b, c, x[k + 6], 9, 0xc040b340);
-        c = GG(c, d, a, b, x[k + 11], 14, 0x265e5a51);
-        b = GG(b, c, d, a, x[k + 0], 20, 0xe9b6c7aa);
-        a = GG(a, b, c, d, x[k + 5], 5, 0xd62f105d);
-        d = GG(d, a, b, c, x[k + 10], 9, 0x02441453);
-        c = GG(c, d, a, b, x[k + 15], 14, 0xd8a1e681);
-        b = GG(b, c, d, a, x[k + 4], 20, 0xe7d3fbc8);
-        a = GG(a, b, c, d, x[k + 9], 5, 0x21e1cde6);
-        d = GG(d, a, b, c, x[k + 14], 9, 0xc33707d6);
-        c = GG(c, d, a, b, x[k + 3], 14, 0xf4d50d87);
-        b = GG(b, c, d, a, x[k + 8], 20, 0x455a14ed);
-        a = GG(a, b, c, d, x[k + 13], 5, 0xa9e3e905);
-        d = GG(d, a, b, c, x[k + 2], 9, 0xfcefa3f8);
-        c = GG(c, d, a, b, x[k + 7], 14, 0x676f02d9);
-        b = GG(b, c, d, a, x[k + 12], 20, 0x8d2a4c8a);
-        a = HH(a, b, c, d, x[k + 5], 4, 0xfffa3942);
-        d = HH(d, a, b, c, x[k + 8], 11, 0x8771f681);
-        c = HH(c, d, a, b, x[k + 11], 16, 0x6d9d6122);
-        b = HH(b, c, d, a, x[k + 14], 23, 0xfde5380c);
-        a = HH(a, b, c, d, x[k + 1], 4, 0xa4beea44);
-        d = HH(d, a, b, c, x[k + 4], 11, 0x4bdecfa9);
-        c = HH(c, d, a, b, x[k + 7], 16, 0xf6bb4b60);
-        b = HH(b, c, d, a, x[k + 10], 23, 0xbebfbc70);
-        a = HH(a, b, c, d, x[k + 13], 4, 0x289b7ec6);
-        d = HH(d, a, b, c, x[k + 0], 11, 0xeaa127fa);
-        c = HH(c, d, a, b, x[k + 3], 16, 0xd4ef3085);
-        b = HH(b, c, d, a, x[k + 6], 23, 0x04881d05);
-        a = HH(a, b, c, d, x[k + 9], 4, 0xd9d4d039);
-        d = HH(d, a, b, c, x[k + 12], 11, 0xe6db99e5);
-        c = HH(c, d, a, b, x[k + 15], 16, 0x1fa27cf8);
-        b = HH(b, c, d, a, x[k + 2], 23, 0xc4ac5665);
-        a = II(a, b, c, d, x[k + 0], 6, 0xf4292244);
-        d = II(d, a, b, c, x[k + 7], 10, 0x432aff97);
-        c = II(c, d, a, b, x[k + 14], 15, 0xab9423a7);
-        b = II(b, c, d, a, x[k + 5], 21, 0xfc93a039);
-        a = II(a, b, c, d, x[k + 12], 6, 0x655b59c3);
-        d = II(d, a, b, c, x[k + 3], 10, 0x8f0ccc92);
-        c = II(c, d, a, b, x[k + 10], 15, 0xffeff47d);
-        b = II(b, c, d, a, x[k + 1], 21, 0x85845dd1);
-        a = II(a, b, c, d, x[k + 8], 6, 0x6fa87e4f);
-        d = II(d, a, b, c, x[k + 15], 10, 0xfe2ce6e0);
-        c = II(c, d, a, b, x[k + 6], 15, 0xa3014314);
-        b = II(b, c, d, a, x[k + 13], 21, 0x4e0811a1);
-        a = II(a, b, c, d, x[k + 4], 6, 0xf7537e82);
-        d = II(d, a, b, c, x[k + 11], 10, 0xbd3af235);
-        c = II(c, d, a, b, x[k + 2], 15, 0x2ad7d2bb);
-        b = II(b, c, d, a, x[k + 9], 21, 0xeb86d391);
-        a = addUnsigned(a, AA);
-        b = addUnsigned(b, BB);
-        c = addUnsigned(c, CC);
-        d = addUnsigned(d, DD);
-      }
-      return (wordToHex(a) + wordToHex(b) + wordToHex(c) + wordToHex(d)).toLowerCase();
-    }
-
-    // Pure JS SHA-1 implementation (FIPS 180-1) so live simulator matches Java SHA-1 uppercase output
-    function computeSHA1HexUpper(str) {
-      function rotl(n, s) { return (n << s) | (n >>> (32 - s)); }
-      const utf8 = unescape(encodeURIComponent(str));
-      const words = [];
-      for (let i = 0; i < utf8.length; i++) {
-        words[i >>> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
-      }
-      words[utf8.length >>> 2] |= 0x80 << (24 - (utf8.length % 4) * 8);
-      words[(((utf8.length + 8) >>> 6) << 4) + 15] = utf8.length * 8;
-
-      let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
-      const w = new Array(80);
-      for (let i = 0; i < words.length; i += 16) {
-        for (let t = 0; t < 16; t++) w[t] = words[i + t] | 0;
-        for (let t = 16; t < 80; t++) w[t] = rotl(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
-        let a = h0, b = h1, c = h2, d = h3, e = h4;
-        for (let t = 0; t < 80; t++) {
-          let f, k;
-          if (t < 20) { f = (b & c) | (~b & d); k = 0x5a827999; }
-          else if (t < 40) { f = b ^ c ^ d; k = 0x6ed9eba1; }
-          else if (t < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8f1bbcdc; }
-          else { f = b ^ c ^ d; k = 0xca62c1d6; }
-          const temp = (rotl(a, 5) + f + e + k + w[t]) | 0;
-          e = d; d = c; c = rotl(b, 30); b = a; a = temp;
-        }
-        h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
-      }
-      function toHex(n) {
-        return ('00000000' + (n >>> 0).toString(16)).slice(-8).toUpperCase();
-      }
-      return toHex(h0) + toHex(h1) + toHex(h2) + toHex(h3) + toHex(h4);
-    }
-
-    // =========================================================================
-    // 4. UI RENDERING FUNCTIONS
-    // =========================================================================
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMessage');
-      msgEl.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-      if (window._toastTimer) clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-        toast.classList.remove('translate-y-0', 'opacity-100');
+    function showToast(msg) {
+      toastMsgEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
       }, 2200);
     }
 
-    function copyTextToClipboard(text, label) {
-      const fallbackCopy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(label || 'Copied to clipboard!');
-        } catch (err) {
-          showToast('Press Ctrl+C to copy');
-        }
-        document.body.removeChild(ta);
-      };
-
+    function copyText(text, label) {
+      const done = () => showToast(label || 'Copied to clipboard!');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(label || 'Copied to clipboard!');
-        }).catch(fallbackCopy);
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
       } else {
-        fallbackCopy();
+        fallbackCopy(text, done);
       }
     }
 
-    function downloadSourceFile(filename, content) {
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`Downloaded ${filename}`);
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) onSuccess();
+      } catch (err) {
+        showToast('Copy failed — please select manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function makeCatCommand(file) {
+      return `cat << 'EOF' > ${file.filename}\n${file.code}\nEOF`;
+    }
+
+    function makeOneShotCommand(file) {
+      return `cat << 'EOF' > ${file.filename}\n${file.code}\nEOF\n${file.compile} && ${file.run}`;
     }
 
     function escapeHtml(str) {
@@ -1149,636 +1234,402 @@ public class Main {
         .replace(/>/g, '&gt;');
     }
 
-    // Simple syntax highlighter for C and Java code (when not in practice mode)
-    function highlightCodeLine(rawLine) {
-      let escaped = escapeHtml(rawLine);
-      // Preprocessor directives
-      if (/^\s*#include/.test(escaped)) {
-        return `<span class="text-pink-400">${escaped}</span>`;
+    // Lightweight, safe syntax highlighter for C and Java
+    function highlightLine(line, lang) {
+      if (lang === 'bash') {
+        if (line.startsWith("cat << 'EOF'") || line === 'EOF') {
+          return `<span class="tok-pre">${escapeHtml(line)}</span>`;
+        }
+        return escapeHtml(line);
       }
-      // Strings
-      const strings = [];
-      escaped = escaped.replace(/"([^"\\]|\\.)*"/g, (match) => {
-        strings.push(match);
-        return `___STR_${strings.length - 1}___`;
-      });
 
-      // Keywords
-      escaped = escaped.replace(
-        /\b(import|public|class|static|void|int|char|byte|String|for|if|else|while|return|try|catch|new|throws)\b/g,
-        '<span class="text-indigo-400 font-semibold">$1</span>'
-      );
+      const keywords = lang === 'java'
+        ? new Set(['import', 'public', 'class', 'static', 'void', 'try', 'catch', 'new', 'for', 'if', 'else', 'while', 'return', 'null', 'throws'])
+        : new Set(['int', 'char', 'double', 'long', 'void', 'return', 'if', 'else', 'for', 'while', 'do', 'struct', 'sizeof', 'unsigned', 'continue', 'break']);
 
-      // Standard types/classes
-      escaped = escaped.replace(
-        /\b(Scanner|System|MessageDigest|Cipher|SecretKeySpec|Base64|BigInteger|Exception|NoSuchAlgorithmException)\b/g,
-        '<span class="text-cyan-300">$1</span>'
-      );
+      const types = lang === 'java'
+        ? new Set(['String', 'Scanner', 'MessageDigest', 'BigInteger', 'Exception', 'NoSuchAlgorithmException', 'System', 'byte'])
+        : new Set(['socklen_t', 'ssize_t', 'sockaddr_in', 'sockaddr', 'FILE', 'NULL', 'AF_INET', 'SOCK_STREAM', 'SOCK_DGRAM', 'INADDR_ANY', 'SOL_SOCKET', 'SO_REUSEADDR']);
 
-      // Restore strings
-      escaped = escaped.replace(/___STR_(\d+)___/g, (_, idx) => {
-        return `<span class="text-amber-300">${strings[Number(idx)]}</span>`;
-      });
+      // Tokenize strings, comments, preprocessor, numbers, identifiers
+      const regex = /(\/\/.*$|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|^\s*#\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+      let out = '';
+      let lastIdx = 0;
+      let match;
 
-      return escaped;
+      while ((match = regex.exec(line)) !== null) {
+        if (match.index > lastIdx) {
+          out += escapeHtml(line.slice(lastIdx, match.index));
+        }
+        const tok = match[0];
+        if (tok.startsWith('//') || tok.startsWith('/*')) {
+          out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+        } else if (tok.startsWith('"') || tok.startsWith("'")) {
+          out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+        } else if (tok.trim().startsWith('#')) {
+          out += `<span class="tok-pre">${escapeHtml(tok)}</span>`;
+        } else if (/^\d/.test(tok)) {
+          out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+        } else if (keywords.has(tok)) {
+          out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+        } else if (types.has(tok)) {
+          out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
+        } else {
+          out += escapeHtml(tok);
+        }
+        lastIdx = regex.lastIndex;
+      }
+      if (lastIdx < line.length) {
+        out += escapeHtml(line.slice(lastIdx));
+      }
+      return out || '&nbsp;';
+    }
+
+    function renderCodeBlock(text, lang) {
+      const lines = text.split('\n');
+      return `<table class="code-table font-mono"><tbody>` +
+        lines.map((ln, idx) =>
+          `<tr><td class="line-num">${idx + 1}</td><td class="line-code">${highlightLine(ln, lang)}</td></tr>`
+        ).join('') +
+        `</tbody></table>`;
     }
 
     function getFilteredPrograms() {
-      return PROGRAMS.filter((p) => {
-        const matchesLang = state.langFilter === 'all' || p.language === state.langFilter;
-        const q = state.searchQuery.trim().toLowerCase();
-        const matchesSearch = !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.shortName.toLowerCase().includes(q) ||
-          p.language.toLowerCase().includes(q) ||
-          p.exactCode.toLowerCase().includes(q);
-        return matchesLang && matchesSearch;
+      const q = state.search.trim().toLowerCase();
+      return PROGRAMS.filter(p => {
+        if (state.filter !== 'all' && p.category !== state.filter) return false;
+        if (!q) return true;
+        const hay = [
+          p.num, p.title, p.categoryLabel, p.lang, p.partA || '',
+          ...p.files.map(f => f.filename)
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
       });
     }
 
-    function renderProgressHeader() {
-      const count = PROGRAMS.filter((p) => state.revisedIds[p.id]).length;
-      document.getElementById('progressText').textContent = `${count} / ${PROGRAMS.length}`;
-      const pct = Math.round((count / PROGRAMS.length) * 100);
-      document.getElementById('progressBar').style.width = `${pct}%`;
-    }
-
-    function renderProgramPills() {
-      const container = document.getElementById('programPillsContainer');
-      const filtered = getFilteredPrograms();
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        document.getElementById('emptySearchState').classList.remove('hidden');
-        document.getElementById('singleProgramView').classList.add('hidden');
-        document.getElementById('allProgramsView').classList.add('hidden');
+    function renderSidebar() {
+      const list = getFilteredPrograms();
+      if (list.length === 0) {
+        programListEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 dark:text-slate-400">No matching programs found.</div>`;
         return;
       }
 
-      document.getElementById('emptySearchState').classList.add('hidden');
-      if (state.viewMode === 'single') {
-        document.getElementById('singleProgramView').classList.remove('hidden');
-        document.getElementById('allProgramsView').classList.add('hidden');
-        if (!filtered.some((p) => p.id === state.activeProgramId)) {
-          state.activeProgramId = filtered[0].id;
-        }
-      } else {
-        document.getElementById('singleProgramView').classList.add('hidden');
-        document.getElementById('allProgramsView').classList.remove('hidden');
-      }
-
-      container.innerHTML = filtered.map((prog) => {
-        const isActive = state.viewMode === 'single' && prog.id === state.activeProgramId;
-        const isRevised = !!state.revisedIds[prog.id];
-        const langBadgeColor = prog.language === 'C'
-          ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'
-          : 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-
+      programListEl.innerHTML = list.map(p => {
+        const active = p.id === state.selectedProgramId;
+        const badgeClass = p.category === 'cn'
+          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+          : 'bg-violet-500/15 text-violet-700 dark:text-violet-300';
         return `
-          <button
-            type="button"
-            data-prog-id="${prog.id}"
-            class="prog-pill-btn text-left p-3 rounded-xl border transition-all flex flex-col justify-between gap-1.5 ${
-              isActive
-                ? 'bg-indigo-600/20 border-indigo-500 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-400/50'
-                : 'bg-slate-900/90 border-slate-800 hover:border-slate-700 hover:bg-slate-800/60'
-            }"
-          >
-            <div class="flex items-center justify-between gap-1 w-full">
-              <span class="text-[11px] font-mono font-bold ${isActive ? 'text-indigo-300' : 'text-slate-400'}">
-                #${prog.number} • Page ${prog.pdfPage}
-              </span>
-              <div class="flex items-center gap-1">
-                ${isRevised ? '<span class="text-emerald-400 text-xs font-bold" title="Marked Revised">✓</span>' : ''}
-                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border ${langBadgeColor}">${prog.language}</span>
+          <button type="button" data-prog-id="${p.id}" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 border ${
+            active
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/50 shadow-sm'
+              : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70'
+          }">
+            <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
+              active ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+            }">${p.num}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold truncate ${active ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-800 dark:text-slate-200'}">${escapeHtml(p.title)}</div>
+              <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${badgeClass}">${p.categoryLabel}</span>
+                <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">${p.files.map(f => f.filename).join(', ')}</span>
               </div>
             </div>
-            <div class="font-bold text-xs sm:text-sm text-white truncate w-full">${prog.shortName}</div>
           </button>
         `;
       }).join('');
-
-      container.querySelectorAll('.prog-pill-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-prog-id');
-          state.activeProgramId = id;
-          if (state.viewMode === 'all') {
-            const targetCard = document.getElementById(`all-card-${id}`);
-            if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            renderAll();
-          }
-        });
-      });
     }
 
-    function renderSingleProgramView() {
-      const prog = PROGRAMS.find((p) => p.id === state.activeProgramId) || PROGRAMS[0];
-      const filtered = getFilteredPrograms();
-      const idxInFiltered = filtered.findIndex((p) => p.id === prog.id);
+    function renderMain() {
+      const prog = PROGRAMS.find(p => p.id === state.selectedProgramId) || PROGRAMS[0];
+      if (state.selectedFileIdx >= prog.files.length) state.selectedFileIdx = 0;
+      const file = prog.files[state.selectedFileIdx];
+      const isTerminalPreview = state.viewMode === 'terminal';
+      const displayedCode = isTerminalPreview ? makeCatCommand(file) : file.code;
+      const displayedLang = isTerminalPreview ? 'bash' : file.lang;
 
-      document.getElementById('activeProgNumber').textContent = `Program #${prog.number} (PDF Page ${prog.pdfPage})`;
-      const langBadge = document.getElementById('activeProgLangBadge');
-      langBadge.textContent = `${prog.language} Program`;
-      langBadge.className = prog.language === 'C'
-        ? 'text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30'
-        : 'text-xs font-mono font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30';
-
-      document.getElementById('activeProgFile').textContent = prog.filename;
-      document.getElementById('activeProgTitle').textContent = prog.title;
-
-      // Revised button state
-      const isRevised = !!state.revisedIds[prog.id];
-      const revBtn = document.getElementById('markRevisedBtn');
-      document.getElementById('markRevisedIcon').textContent = isRevised ? '✓' : '○';
-      document.getElementById('markRevisedText').textContent = isRevised ? 'Revised' : 'Mark Revised';
-      revBtn.className = isRevised
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-800 border-slate-700 text-slate-300 hover:text-white';
-
-      // Format toggle styling
-      const fmtExactBtn = document.getElementById('fmtExactBtn');
-      const fmtCleanBtn = document.getElementById('fmtCleanBtn');
-      const fmtPracticeBtn = document.getElementById('fmtPracticeBtn');
-      const practiceToolbar = document.getElementById('practiceToolbar');
-
-      [fmtExactBtn, fmtCleanBtn, fmtPracticeBtn].forEach((b) => {
-        b.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-300 hover:text-white transition';
-      });
-      if (state.codeFormat === 'exact') {
-        fmtExactBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white transition';
-        practiceToolbar.classList.add('hidden');
-      } else if (state.codeFormat === 'clean') {
-        fmtCleanBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white transition';
-        practiceToolbar.classList.add('hidden');
-      } else {
-        fmtPracticeBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white transition';
-        practiceToolbar.classList.remove('hidden');
-      }
-
-      // Render code lines
-      const rawCode = state.codeFormat === 'clean' ? prog.cleanCode : prog.exactCode;
-      const lines = rawCode.split('\n');
-      document.getElementById('lineCountBadge').textContent = `${lines.length} lines`;
-
-      const codeDisplayArea = document.getElementById('codeDisplayArea');
-      if (state.codeFormat === 'practice') {
-        let htmlCode = escapeHtml(prog.cleanCode);
-        prog.blanks.forEach((b, bIdx) => {
-          const escapedToken = escapeHtml(b.token);
-          const inputHtml = `<input type="text" data-answer="${escapedToken.replace(/"/g, '&quot;')}" placeholder="${b.hint}" class="blank-input w-48 sm:w-56" />`;
-          htmlCode = htmlCode.replace(escapedToken, inputHtml);
-        });
-        const practiceLines = htmlCode.split('\n');
-        codeDisplayArea.innerHTML = practiceLines.map((line, idx) => `
-          <div class="flex items-baseline leading-7">
-            ${state.showLineNumbers ? `<span class="w-8 shrink-0 select-none text-right pr-3 text-slate-600 text-xs">${idx + 1}</span>` : ''}
-            <span class="whitespace-pre text-slate-200">${line || ' '}</span>
-          </div>
-        `).join('');
-      } else {
-        codeDisplayArea.innerHTML = lines.map((line, idx) => `
-          <div class="flex items-baseline hover:bg-slate-900/80 rounded px-1 -mx-1">
-            ${state.showLineNumbers ? `<span class="w-8 shrink-0 select-none text-right pr-3 text-slate-600 text-xs">${idx + 1}</span>` : ''}
-            <span class="whitespace-pre text-slate-100">${highlightCodeLine(line) || ' '}</span>
-          </div>
-        `).join('');
-      }
-
-      // Prev / Next indicator
-      document.getElementById('progPositionIndicator').textContent = `${idxInFiltered + 1} of ${filtered.length}`;
-
-      // Compile command
-      document.getElementById('compileCmdText').textContent = prog.compileCmd;
-
-      // Exam Quick-Recall notes
-      const notesEl = document.getElementById('examNotesContainer');
-      notesEl.innerHTML = prog.notes.map((n) => `
-        <div class="flex items-start gap-2 bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5">
-          <span class="text-indigo-400 font-bold mt-0.5">•</span>
-          <span class="leading-relaxed text-slate-300">${escapeHtml(n)}</span>
+      const fileTabsHtml = prog.files.length > 1 ? `
+        <div class="flex items-center gap-2 flex-wrap">
+          ${prog.files.map((f, idx) => `
+            <button type="button" data-file-idx="${idx}" class="file-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${
+              idx === state.selectedFileIdx
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">${escapeHtml(f.label)}</button>
+          `).join('')}
         </div>
-      `).join('');
+      ` : '';
 
-      // Render Simulator Inputs & Run Simulation
-      renderSimulatorInputs(prog);
-      runSimulationForProgram(prog);
-    }
-
-    function renderSimulatorInputs(prog) {
-      const container = document.getElementById('simInputsContainer');
-      document.getElementById('simTerminalHeader').textContent = `terminal — ${prog.compileCmd}`;
-
-      container.innerHTML = prog.simFields.map((field) => `
-        <div class="${prog.simFields.length === 1 ? 'sm:col-span-2' : ''}">
-          <label class="block text-[11px] font-medium text-slate-400 mb-1">${escapeHtml(field.label)}</label>
-          <input
-            type="${field.type}"
-            id="sim-field-${field.id}"
-            value="${escapeHtml(field.defaultValue)}"
-            class="sim-live-input w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-emerald-500 transition"
-          />
+      const terminalNoteHtml = file.terminalNote ? `
+        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-200">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>${escapeHtml(file.terminalNote)}</span>
         </div>
-      `).join('');
+      ` : '';
 
-      container.querySelectorAll('.sim-live-input').forEach((inp) => {
-        inp.addEventListener('input', () => runSimulationForProgram(prog));
-      });
-    }
-
-    function runSimulationForProgram(prog) {
-      const outPre = document.getElementById('simOutputPre');
-      const getVal = (id, fallback) => {
-        const el = document.getElementById(`sim-field-${id}`);
-        return el ? el.value : fallback;
-      };
-
-      if (prog.id === 'caesar') {
-        const text = getVal('msg', 'HelloWorld');
-        const shiftRaw = parseInt(getVal('shift', '3'), 10);
-        const shiftVal = Number.isNaN(shiftRaw) ? 0 : shiftRaw;
-        const normShift = ((shiftVal % 26) + 26) % 26;
-
-        const caesarTransform = (str, s) => {
-          const eff = ((s % 26) + 26) % 26;
-          return str.split('').map((ch) => {
-            const code = ch.charCodeAt(0);
-            if (code >= 97 && code <= 122) {
-              return String.fromCharCode(((code - 97 + eff) % 26) + 97);
-            }
-            if (code >= 65 && code <= 90) {
-              return String.fromCharCode(((code - 65 + eff) % 26) + 65);
-            }
-            return ch;
-          }).join('');
-        };
-
-        const encrypted = caesarTransform(text, normShift);
-        const decrypted = caesarTransform(encrypted, 26 - (normShift % 26));
-        outPre.textContent =
-          `Enter a message to encrypt: ${text}\n` +
-          `Enter shift amount: ${shiftVal}\n` +
-          `Encrypted message: ${encrypted}\n` +
-          `Decrypted message: ${decrypted}`;
-      } else if (prog.id === 'diffie') {
-        const p = Math.max(2, parseInt(getVal('p', '23'), 10) || 23);
-        const g = Math.max(1, parseInt(getVal('g', '9'), 10) || 9);
-        const a = Math.max(1, Math.min(500, parseInt(getVal('a', '4'), 10) || 4));
-        const b = Math.max(1, Math.min(500, parseInt(getVal('b', '3'), 10) || 3));
-        const x = modPow(g, a, p);
-        const y = modPow(g, b, p);
-        const ka = modPow(y, a, p);
-        const kb = modPow(x, b, p);
-
-        outPre.textContent =
-          `Enter prime number p: ${p}\n` +
-          `Enter primitive root g: ${g}\n` +
-          `Enter private key of User A: ${a}\n` +
-          `Enter private key of User B: ${b}\n\n` +
-          `Public key of User A: ${x}\n` +
-          `Public key of User B: ${y}\n\n` +
-          `User A sends public key ${x} to User B\n` +
-          `User B sends public key ${y} to User A\n\n` +
-          `Secret key of User A: ${ka}\n` +
-          `Secret key of User B: ${kb}`;
-      } else if (prog.id === 'sha1') {
-        const text = getVal('text', 'hello');
-        const hashHex = computeSHA1HexUpper(text);
-        outPre.textContent =
-          `Enter text: ${text}\n` +
-          `SHA-1 Hash: ${hashHex}`;
-      } else if (prog.id === 'des') {
-        const msg = getVal('msg', 'Confidential');
-        const key = getVal('key', '12345678');
-        if (key.length !== 8) {
-          outPre.textContent =
-            `Enter message: ${msg}\n` +
-            `Enter 8-character key: ${key}\n` +
-            `Exception in thread "main" java.security.InvalidKeyException: Wrong key size (Key must be exactly 8 characters / 8 bytes for DES!)`;
-        } else {
-          // Deterministic 8-byte block Feistel/XOR simulation padded to 8-byte boundary for Base64 preview
-          const msgBytes = [];
-          for (let i = 0; i < msg.length; i++) msgBytes.push(msg.charCodeAt(i) & 0xff);
-          const padLen = 8 - (msgBytes.length % 8);
-          for (let i = 0; i < padLen; i++) msgBytes.push(padLen);
-          const encBytes = msgBytes.map((b, i) => {
-            const kByte = key.charCodeAt(i % 8) & 0xff;
-            return (b ^ ((kByte * 37 + i * 13) & 0xff)) & 0xff;
-          });
-          let bin = '';
-          encBytes.forEach((b) => { bin += String.fromCharCode(b); });
-          const b64 = btoa(bin);
-          outPre.textContent =
-            `Enter message: ${msg}\n` +
-            `Enter 8-character key: ${key}\n` +
-            `Encrypted message: ${b64}\n` +
-            `Decrypted message: ${msg}`;
-        }
-      } else if (prog.id === 'rsa') {
-        const msg = getVal('msg', 'HELLO');
-        const p = 17, q = 19, n = p * q, phi = (p - 1) * (q - 1), e = 5;
-        let d = 1;
-        while ((d * e) % phi !== 1) d++;
-        const encNums = [];
-        const decChars = [];
-        for (let i = 0; i < msg.length; i++) {
-          const code = msg.charCodeAt(i) & 0xff;
-          const c = modPow(code, e, n);
-          const m = modPow(c, d, n);
-          encNums.push(c);
-          decChars.push(String.fromCharCode(m));
-        }
-        outPre.textContent =
-          `Public Key: {${e}, ${n}}\n` +
-          `Private Key: {${d}, ${n}}\n` +
-          `Enter message: ${msg}\n` +
-          `Encrypted message: ${encNums.join(' ')} \n` +
-          `Decrypted message: ${decChars.join('')}`;
-      } else if (prog.id === 'md5') {
-        const text = getVal('text', 'hello');
-        const md5Hex = computeMD5Hex(text);
-        outPre.textContent =
-          `Enter text: ${text}\n` +
-          `MD5 Hash: ${md5Hex}`;
-      }
-    }
-
-    function renderAllProgramsSheet() {
-      const container = document.getElementById('allProgramsView');
-      const filtered = getFilteredPrograms();
-
-      container.innerHTML = filtered.map((prog) => {
-        const rawCode = state.codeFormat === 'clean' ? prog.cleanCode : prog.exactCode;
-        const lines = rawCode.split('\n');
-        const langBadgeColor = prog.language === 'C'
-          ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'
-          : 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-
-        return `
-          <div id="all-card-${prog.id}" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-            <div class="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  Program #${prog.number} (Page ${prog.pdfPage})
-                </span>
-                <h3 class="text-base font-bold text-white">${escapeHtml(prog.title)}</h3>
-                <span class="text-xs font-mono px-2 py-0.5 rounded border ${langBadgeColor}">${prog.language}</span>
-                <span class="text-xs font-mono text-slate-400">${prog.filename}</span>
+      mainContentEl.innerHTML = `
+        <!-- Program Header Card -->
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-emerald-600 text-white">Program ${prog.num}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${prog.category === 'cn' ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'bg-violet-500/15 text-violet-700 dark:text-violet-300'}">${prog.categoryLabel}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${prog.lang}</span>
+                ${prog.partA ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300">Part A: ${prog.partA}</span>` : ''}
               </div>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-open-prog="${prog.id}"
-                  class="all-open-sim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
-                >
-                  Open in Simulator
-                </button>
-                <button
-                  type="button"
-                  data-copy-prog="${prog.id}"
-                  class="all-copy-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-                >
-                  Copy Code
-                </button>
-              </div>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight">${escapeHtml(prog.title)}</h2>
             </div>
-            <div class="p-4 bg-slate-950 overflow-x-auto font-mono text-xs sm:text-sm leading-relaxed">
-              ${lines.map((line, idx) => `
-                <div class="flex items-baseline">
-                  ${state.showLineNumbers ? `<span class="w-8 shrink-0 select-none text-right pr-3 text-slate-600 text-xs">${idx + 1}</span>` : ''}
-                  <span class="whitespace-pre text-slate-100">${highlightCodeLine(line) || ' '}</span>
-                </div>
-              `).join('')}
+
+            <div class="flex items-center gap-1.5">
+              <button id="prevProgBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">&larr; Prev</button>
+              <button id="nextProgBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Next &rarr;</button>
             </div>
           </div>
-        `;
-      }).join('');
 
-      container.querySelectorAll('.all-copy-btn').forEach((btn) => {
+          <div class="grid sm:grid-cols-2 gap-3 pt-1 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Aim: </span>
+              <span class="text-slate-600 dark:text-slate-400">${escapeHtml(prog.aim)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Logic: </span>
+              <span class="text-slate-600 dark:text-slate-400">${escapeHtml(prog.logic)}</span>
+            </div>
+          </div>
+        </section>
+
+        ${fileTabsHtml}
+        ${terminalNoteHtml}
+
+        <!-- Terminal Copy Action Bar + Code Viewer -->
+        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(file.filename)}</span>
+              <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-950 ml-1">
+                <button type="button" data-view="source" class="view-mode-btn px-2 py-0.5 rounded-md text-[11px] font-medium transition ${!isTerminalPreview ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">Source</button>
+                <button type="button" data-view="terminal" class="view-mode-btn px-2 py-0.5 rounded-md text-[11px] font-medium transition ${isTerminalPreview ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">cat &gt; file</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="copyCatBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Copy Terminal Paste (cat &gt; ${escapeHtml(file.filename)})
+              </button>
+              <button id="copyOneShotBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Write + Compile + Run
+              </button>
+              <button id="copyRawBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Raw Code
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-slate-50/60 dark:bg-[#0b1120] py-3">
+            ${renderCodeBlock(displayedCode, displayedLang)}
+          </div>
+        </section>
+
+        <!-- Compile, Run & Sample Output -->
+        <section class="grid lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-sm">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Compile &amp; Run Commands</h3>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>1. Compile</span>
+                <button id="copyCompileBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
+              </div>
+              <pre class="font-mono text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.compile)}</code></pre>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>2. Execute</span>
+                <button id="copyRunBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
+              </div>
+              <pre class="font-mono text-xs bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.run)}</code></pre>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>Compile &amp; Run Together</span>
+                <button id="copyBothCmdBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
+              </div>
+              <pre class="font-mono text-xs bg-slate-900 text-amber-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.compile + ' && ' + file.run)}</code></pre>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2.5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sample Input / Output</h3>
+              <button id="copySampleBtn" type="button" class="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
+            </div>
+            <pre class="flex-1 font-mono text-xs bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 p-3.5 rounded-xl overflow-x-auto border border-slate-200 dark:border-slate-800 leading-relaxed whitespace-pre">${escapeHtml(file.sample)}</pre>
+          </div>
+        </section>
+      `;
+
+      // Bind dynamic buttons
+      document.querySelectorAll('.file-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const p = PROGRAMS.find((item) => item.id === btn.getAttribute('data-copy-prog'));
-          if (p) {
-            const code = state.codeFormat === 'clean' ? p.cleanCode : p.exactCode;
-            copyTextToClipboard(code, `Copied ${p.shortName} code!`);
-          }
+          state.selectedFileIdx = Number(btn.dataset.fileIdx);
+          renderMain();
         });
       });
 
-      container.querySelectorAll('.all-open-sim-btn').forEach((btn) => {
+      document.querySelectorAll('.view-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeProgramId = btn.getAttribute('data-open-prog');
-          state.viewMode = 'single';
-          updateViewModeButtons();
-          renderAll();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          state.viewMode = btn.dataset.view;
+          renderMain();
         });
+      });
+
+      document.getElementById('copyCatBtn').addEventListener('click', () => {
+        copyText(makeCatCommand(file), `Copied terminal command for ${file.filename}`);
+      });
+
+      document.getElementById('copyOneShotBtn').addEventListener('click', () => {
+        copyText(makeOneShotCommand(file), `Copied write + compile + run for ${file.filename}`);
+      });
+
+      document.getElementById('copyRawBtn').addEventListener('click', () => {
+        copyText(file.code, `Copied raw source code (${file.filename})`);
+      });
+
+      document.getElementById('copyCompileBtn').addEventListener('click', () => {
+        copyText(file.compile, 'Copied compile command');
+      });
+
+      document.getElementById('copyRunBtn').addEventListener('click', () => {
+        copyText(file.run, 'Copied run command');
+      });
+
+      document.getElementById('copyBothCmdBtn').addEventListener('click', () => {
+        copyText(`${file.compile} && ${file.run}`, 'Copied compile & run command');
+      });
+
+      document.getElementById('copySampleBtn').addEventListener('click', () => {
+        copyText(file.sample, 'Copied sample I/O');
+      });
+
+      document.getElementById('prevProgBtn').addEventListener('click', () => {
+        const idx = PROGRAMS.findIndex(p => p.id === prog.id);
+        const prev = PROGRAMS[(idx - 1 + PROGRAMS.length) % PROGRAMS.length];
+        selectProgram(prev.id);
+      });
+
+      document.getElementById('nextProgBtn').addEventListener('click', () => {
+        const idx = PROGRAMS.findIndex(p => p.id === prog.id);
+        const next = PROGRAMS[(idx + 1) % PROGRAMS.length];
+        selectProgram(next.id);
       });
     }
 
-    function updateViewModeButtons() {
-      const singleBtn = document.getElementById('viewSingleBtn');
-      const allBtn = document.getElementById('viewAllBtn');
-      if (state.viewMode === 'single') {
-        singleBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-600 text-white shadow transition';
-        allBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition';
-      } else {
-        allBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-600 text-white shadow transition';
-        singleBtn.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition';
-      }
+    function selectProgram(id) {
+      state.selectedProgramId = id;
+      state.selectedFileIdx = 0;
+      renderSidebar();
+      renderMain();
+      closeMobileSidebar();
+      mainContentEl.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderAll() {
-      renderProgressHeader();
-      renderProgramPills();
-      if (getFilteredPrograms().length > 0) {
-        if (state.viewMode === 'single') {
-          renderSingleProgramView();
-        } else {
-          renderAllProgramsSheet();
-        }
-      }
+    function openMobileSidebar() {
+      sidebarEl.classList.remove('-translate-x-full');
+      sidebarBackdropEl.classList.remove('hidden');
     }
 
-    // =========================================================================
-    // 5. EVENT LISTENERS & INITIALIZATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedProgress();
+    function closeMobileSidebar() {
+      sidebarEl.classList.add('-translate-x-full');
+      sidebarBackdropEl.classList.add('hidden');
+    }
 
-      // View mode buttons
-      document.getElementById('viewSingleBtn').addEventListener('click', () => {
-        state.viewMode = 'single';
-        updateViewModeButtons();
-        renderAll();
-      });
-
-      document.getElementById('viewAllBtn').addEventListener('click', () => {
-        state.viewMode = 'all';
-        updateViewModeButtons();
-        renderAll();
-      });
-
-      // Language filter buttons
-      document.querySelectorAll('.lang-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.langFilter = btn.getAttribute('data-lang');
-          document.querySelectorAll('.lang-filter-btn').forEach((b) => {
-            b.className = 'lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-          });
-          btn.className = 'lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
-          renderAll();
-        });
-      });
-
-      // Search input
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-      searchInput.addEventListener('input', () => {
-        state.searchQuery = searchInput.value;
-        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-        renderAll();
-      });
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        clearSearchBtn.classList.add('hidden');
-        renderAll();
-      });
-      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        state.langFilter = 'all';
-        clearSearchBtn.classList.add('hidden');
-        document.querySelectorAll('.lang-filter-btn').forEach((b) => {
-          b.className = b.getAttribute('data-lang') === 'all'
-            ? 'lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-            : 'lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-        });
-        renderAll();
-      });
-
-      // Copy All 6 Programs
-      document.getElementById('copyAllProgramsBtn').addEventListener('click', () => {
-        const combined = PROGRAMS.map((p) => `// ==========================================\n// ${p.number}. ${p.title}\n// ==========================================\n${p.exactCode}`).join('\n\n\n');
-        copyTextToClipboard(combined, 'Copied all 6 lab programs!');
-      });
-
-      // Active Program Actions
-      document.getElementById('markRevisedBtn').addEventListener('click', () => {
-        const id = state.activeProgramId;
-        state.revisedIds[id] = !state.revisedIds[id];
-        saveProgress();
-        renderAll();
-        showToast(state.revisedIds[id] ? 'Marked as revised!' : 'Removed revised mark');
-      });
-
-      document.getElementById('copyActiveCodeBtn').addEventListener('click', () => {
-        const prog = PROGRAMS.find((p) => p.id === state.activeProgramId);
-        if (!prog) return;
-        const code = state.codeFormat === 'clean' ? prog.cleanCode : prog.exactCode;
-        copyTextToClipboard(code, `Copied ${prog.shortName} (${prog.filename})!`);
-      });
-
-      document.getElementById('downloadActiveCodeBtn').addEventListener('click', () => {
-        const prog = PROGRAMS.find((p) => p.id === state.activeProgramId);
-        if (!prog) return;
-        const code = state.codeFormat === 'clean' ? prog.cleanCode : prog.exactCode;
-        downloadSourceFile(prog.filename, code);
-      });
-
-      // Code Format Toggles
-      document.getElementById('fmtExactBtn').addEventListener('click', () => {
-        state.codeFormat = 'exact';
-        renderAll();
-      });
-      document.getElementById('fmtCleanBtn').addEventListener('click', () => {
-        state.codeFormat = 'clean';
-        renderAll();
-      });
-      document.getElementById('fmtPracticeBtn').addEventListener('click', () => {
-        state.codeFormat = 'practice';
-        renderAll();
-      });
-
-      // Line numbers toggle
-      document.getElementById('lineNumbersToggle').addEventListener('change', (e) => {
-        state.showLineNumbers = e.target.checked;
-        renderAll();
-      });
-
-      // Practice Mode Check / Reveal / Reset
-      document.getElementById('checkBlanksBtn').addEventListener('click', () => {
-        const inputs = document.querySelectorAll('#codeDisplayArea .blank-input');
-        let correctCount = 0;
-        inputs.forEach((inp) => {
-          const expected = (inp.getAttribute('data-answer') || '').replace(/\s+/g, '');
-          const actual = (inp.value || '').replace(/\s+/g, '');
-          inp.classList.remove('correct', 'incorrect');
-          if (actual && actual === expected) {
-            inp.classList.add('correct');
-            correctCount++;
-          } else {
-            inp.classList.add('incorrect');
-          }
-        });
-        showToast(`Score: ${correctCount} / ${inputs.length} blanks correct`);
-      });
-
-      document.getElementById('revealBlanksBtn').addEventListener('click', () => {
-        const inputs = document.querySelectorAll('#codeDisplayArea .blank-input');
-        inputs.forEach((inp) => {
-          inp.value = inp.getAttribute('data-answer') || '';
-          inp.classList.remove('incorrect');
-          inp.classList.add('correct');
-        });
-      });
-
-      document.getElementById('resetBlanksBtn').addEventListener('click', () => {
-        const inputs = document.querySelectorAll('#codeDisplayArea .blank-input');
-        inputs.forEach((inp) => {
-          inp.value = '';
-          inp.classList.remove('correct', 'incorrect');
-        });
-      });
-
-      // Prev / Next Program navigation
-      const stepProgram = (delta) => {
-        const filtered = getFilteredPrograms();
-        if (filtered.length === 0) return;
-        const currIdx = filtered.findIndex((p) => p.id === state.activeProgramId);
-        const nextIdx = (currIdx + delta + filtered.length) % filtered.length;
-        state.activeProgramId = filtered[nextIdx].id;
-        renderAll();
-      };
-
-      document.getElementById('prevProgBtn').addEventListener('click', () => stepProgram(-1));
-      document.getElementById('nextProgBtn').addEventListener('click', () => stepProgram(1));
-
-      // Keyboard Left/Right navigation (when not typing in an input)
-      window.addEventListener('keydown', (e) => {
-        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-        if (state.viewMode !== 'single') return;
-        if (e.key === 'ArrowLeft') stepProgram(-1);
-        if (e.key === 'ArrowRight') stepProgram(1);
-      });
-
-      // Run Simulator Button & Copy Compile Cmd
-      document.getElementById('runSimBtn').addEventListener('click', () => {
-        const prog = PROGRAMS.find((p) => p.id === state.activeProgramId);
-        if (prog) {
-          runSimulationForProgram(prog);
-          showToast(`Simulated ${prog.shortName} output!`);
-        }
-      });
-
-      document.getElementById('copyCompileCmdBtn').addEventListener('click', () => {
-        const prog = PROGRAMS.find((p) => p.id === state.activeProgramId);
-        if (prog) copyTextToClipboard(prog.compileCmd, 'Copied compile & run command!');
-      });
-
-      // Initial render
-      renderAll();
+    // Event delegation for sidebar items
+    programListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-prog-id]');
+      if (btn) selectProgram(btn.dataset.progId);
     });
+
+    // Search
+    searchInputEl.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderSidebar();
+    });
+
+    // Filter pills
+    filterPillsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        const isActive = p.dataset.filter === state.filter;
+        p.className = isActive
+          ? 'filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-emerald-600 text-white'
+          : 'filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+      renderSidebar();
+    });
+
+    // Mobile sidebar controls
+    mobileMenuBtn.addEventListener('click', openMobileSidebar);
+    sidebarBackdropEl.addEventListener('click', closeMobileSidebar);
+
+    // Checklist modal
+    checklistBtn.addEventListener('click', () => checklistModal.classList.remove('hidden'));
+    closeChecklistBtn.addEventListener('click', () => checklistModal.classList.add('hidden'));
+    checklistModal.addEventListener('click', (e) => {
+      if (e.target === checklistModal) checklistModal.classList.add('hidden');
+    });
+
+    // Copy All 10 Programs setup script
+    copyAllScriptBtn.addEventListener('click', () => {
+      const blocks = ['mkdir -p cnns_lab && cd cnns_lab'];
+      PROGRAMS.forEach(p => {
+        p.files.forEach(f => {
+          blocks.push(makeCatCommand(f));
+        });
+      });
+      blocks.push('echo "All 12 files for 10 CN & NS programs created in $(pwd)!" && ls -1');
+      copyText(blocks.join('\n\n'), 'Copied all-in-one setup script for all 10 programs!');
+    });
+
+    // Theme toggle
+    themeToggleBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      try { localStorage.setItem('cnns_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInputEl) {
+        e.preventDefault();
+        searchInputEl.focus();
+      } else if (e.key === 'Escape') {
+        checklistModal.classList.add('hidden');
+        closeMobileSidebar();
+      }
+    });
+
+    // Init theme
+    try {
+      const saved = localStorage.getItem('cnns_theme');
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+    } catch (_) {}
+
+    // Initial render
+    renderSidebar();
+    renderMain();
   </script>
 </body>
 </html>
