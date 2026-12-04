@@ -1,1232 +1,1440 @@
+```html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CN & NS Lab External — Terminal Copy-Paste Hub</title>
+  <title>IoT Lab External Exam Guide — All 22 Programs &amp; Viva Prep</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           }
         }
       }
     };
   </script>
   <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
-    /* Code syntax highlighting (dark & light) */
-    .tok-kw { color: #c084fc; font-weight: 500; }
-    .tok-type { color: #38bdf8; }
-    .tok-str { color: #4ade80; }
-    .tok-num { color: #fb923c; }
-    .tok-cmt { color: #64748b; font-style: italic; }
-    .tok-pre { color: #f472b6; }
-    .tok-fn { color: #60a5fa; }
-
-    html:not(.dark) .tok-kw { color: #7e22ce; }
-    html:not(.dark) .tok-type { color: #0369a1; }
-    html:not(.dark) .tok-str { color: #15803d; }
-    html:not(.dark) .tok-num { color: #c2410c; }
-    html:not(.dark) .tok-cmt { color: #64748b; }
-    html:not(.dark) .tok-pre { color: #be185d; }
-    html:not(.dark) .tok-fn { color: #1d4ed8; }
-
-    .code-table { border-collapse: collapse; width: 100%; }
-    .code-table td { padding: 0; vertical-align: top; }
-    .line-num {
-      user-select: none;
-      text-align: right;
-      padding-right: 14px !important;
-      padding-left: 12px !important;
-      width: 1%;
-      white-space: nowrap;
-      opacity: 0.45;
-      font-size: 0.78rem;
-      line-height: 1.55;
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .line-code {
-      white-space: pre;
-      padding-right: 16px !important;
-      font-size: 0.84rem;
-      line-height: 1.55;
+
+    pre, code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    /* Syntax Highlighting Tokens (Dark Code Surface) */
+    .tok-kw { color: #c084fc; font-weight: 500; }
+    .tok-pp { color: #f472b6; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fbbf24; }
+    .tok-fn { color: #60a5fa; }
+    .tok-const { color: #38bdf8; }
+    .tok-cm { color: #64748b; font-style: italic; }
+
+    /* Flashcard flip effect */
+    .flashcard-inner {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30">
-  <div class="flex flex-col h-screen overflow-hidden">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased transition-colors duration-200">
 
-    <!-- Top Header -->
-    <header class="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-4 py-3">
-      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
         <div class="flex items-center gap-3 min-w-0">
-          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle program list">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
-            &gt;_
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CN &amp; NS Lab External Hub</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">10 Programs (DES Excluded) &bull; Ready for Linux Terminal Copy-Paste</p>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">IoT Lab External Prep</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">All 22 Programs &middot; Code &amp; Viva Guide</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button id="checklistBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span class="hidden sm:inline">Exam Checklist</span>
+        <!-- View Switcher Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl" aria-label="Main Views">
+          <button type="button" data-view="programs" class="view-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            <span>Programs</span>
           </button>
-
-          <button id="copyAllScriptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <span>Copy All 10 Setup Script</span>
+          <button type="button" data-view="flashcards" class="view-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Viva Flashcards</span>
           </button>
+          <button type="button" data-view="cheatsheet" class="view-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span>Pinout Cheat Sheet</span>
+          </button>
+        </nav>
 
-          <button id="themeToggleBtn" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
-            <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <!-- Right Controls: Progress + Theme -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+            <div class="w-20 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="header-progress-text" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">0/22</span>
+          </div>
+
+          <button type="button" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           </button>
         </div>
       </div>
-    </header>
 
-    <!-- Main Layout -->
-    <div class="flex flex-1 min-h-0 max-w-7xl w-full mx-auto relative">
-
-      <!-- Mobile Backdrop -->
-      <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-30 lg:hidden"></div>
-
-      <!-- Sidebar -->
-      <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-        <div class="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
-          <div class="relative">
-            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input id="searchInput" type="text" placeholder="Search program, file, command..." class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-          <div id="filterPills" class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" data-filter="all" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-emerald-600 text-white">All (10)</button>
-            <button type="button" data-filter="cn" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">CN Lab (5)</button>
-            <button type="button" data-filter="ns" class="filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">NS Lab (5)</button>
-          </div>
-        </div>
-
-        <nav id="programList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></nav>
-
-        <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] text-slate-500 dark:text-slate-400">
-          <div class="flex items-center justify-between">
-            <span>Tip: Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">/</kbd> to search</span>
-            <span class="font-mono text-emerald-600 dark:text-emerald-400">GCC &bull; JDK</span>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main Content Panel -->
-      <main id="mainContent" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5"></main>
-    </div>
-  </div>
-
-  <!-- Exam Checklist Modal -->
-  <div id="checklistModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold">Linux Lab External Execution Checklist</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Part A commands &amp; two-terminal socket instructions</p>
-        </div>
-        <button id="closeChecklistBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      <!-- Mobile View Switcher -->
+      <div class="flex md:hidden items-center gap-1 pb-2.5 overflow-x-auto">
+        <button type="button" data-view="programs" class="view-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+          <span>Programs (22)</span>
+        </button>
+        <button type="button" data-view="flashcards" class="view-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Viva Cards</span>
+        </button>
+        <button type="button" data-view="cheatsheet" class="view-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+          <span>Cheat Sheet</span>
         </button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- ==================== VIEW 1: PROGRAMS ==================== -->
+    <section id="view-programs" class="space-y-5">
+      <!-- Filter & Search Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="program-search" placeholder="Search programs, sensors, pins (e.g., DHT11, GPIO 14, Blynk, relay)..." class="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all" />
+            <button type="button" id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="Clear search">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="unrevised-toggle" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+              <i data-lucide="circle-dashed" class="w-3.5 h-3.5"></i>
+              <span>Unrevised Only</span>
+            </button>
+            <button type="button" id="reset-progress-btn" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors" title="Reset mastery progress">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5" id="platform-filters">
+          <button type="button" data-platform="all" class="platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">All (22)</button>
+          <button type="button" data-platform="Arduino UNO" class="platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Arduino UNO (10)</button>
+          <button type="button" data-platform="ESP32" class="platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">ESP32 &amp; Blynk (5)</button>
+          <button type="button" data-platform="Raspberry Pi" class="platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Raspberry Pi (6)</button>
+          <button type="button" data-platform="Python" class="platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Python (1)</button>
+        </div>
+      </div>
+
+      <!-- Split Master-Detail Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Sidebar Program List -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900/70">
+            <span id="sidebar-count" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Showing 22 Programs</span>
+            <span id="mobile-progress-badge" class="sm:hidden text-xs font-semibold text-emerald-600 dark:text-emerald-400">0/22 Done</span>
+          </div>
+          <div id="program-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[340px] lg:max-h-[calc(100vh-15rem)] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+
+        <!-- Program Detail Reader -->
+        <article id="program-detail" class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: VIVA FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">CN Lab — Part A Commands &amp; Part B Programs</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
-                <tr>
-                  <th class="px-3 py-2 font-semibold">Q.No</th>
-                  <th class="px-3 py-2 font-semibold">Part A Command</th>
-                  <th class="px-3 py-2 font-semibold">Part B Program</th>
-                  <th class="px-3 py-2 font-semibold">File(s)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                <tr><td class="px-3 py-2 font-mono">1</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">ifconfig</td><td class="px-3 py-2">Bit Stuffing</td><td class="px-3 py-2 font-mono">bitstuffing.c</td></tr>
-                <tr><td class="px-3 py-2 font-mono">2</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">netstat</td><td class="px-3 py-2">Character Stuffing</td><td class="px-3 py-2 font-mono">charstuffing.c</td></tr>
-                <tr><td class="px-3 py-2 font-mono">3</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">arp -a</td><td class="px-3 py-2">Distance Vector Routing</td><td class="px-3 py-2 font-mono">distance.c</td></tr>
-                <tr><td class="px-3 py-2 font-mono">4</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">ping</td><td class="px-3 py-2">Iterative TCP Server – Employee Salary</td><td class="px-3 py-2 font-mono">server.c, client.c</td></tr>
-                <tr><td class="px-3 py-2 font-mono">5</td><td class="px-3 py-2 font-mono text-emerald-600 dark:text-emerald-400">finger</td><td class="px-3 py-2">Iterative UDP Server – Student Grade</td><td class="px-3 py-2 font-mono">gradeserver.c, gradeclient.c</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-lg font-bold tracking-tight">Rapid-Fire Viva Flashcards</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">All 60 viva questions from the lab manual. Press <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">Space</kbd> to reveal and <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">&larr;</kbd> <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">&rarr;</kbd> to navigate.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="fc-platform-filter" aria-label="Filter flashcards by platform" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+            <option value="all">All Platforms (60 Qs)</option>
+            <option value="Arduino UNO">Arduino UNO</option>
+            <option value="ESP32">ESP32 &amp; Blynk</option>
+            <option value="Raspberry Pi">Raspberry Pi</option>
+            <option value="Python">Python</option>
+          </select>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center gap-1.5">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Shuffle</span>
+          </button>
+          <button type="button" id="fc-mode-toggle" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            <span>View All List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Card Deck Mode -->
+      <div id="fc-deck-container" class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+          <span id="fc-counter">Card 1 of 60</span>
+          <span id="fc-score-badge" class="text-emerald-600 dark:text-emerald-400">Confident: 0</span>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
-            <div class="text-xs font-semibold text-sky-600 dark:text-sky-400">Program 4 (TCP — Port 5000)</div>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Open <strong>2 terminals</strong>. Start server first:</p>
-            <div class="font-mono text-xs bg-slate-900 text-emerald-400 p-2 rounded-lg">
-              Terminal 1: ./server<br/>
-              Terminal 2: ./client
+        <div id="fc-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-md min-h-[280px] flex flex-col justify-between cursor-pointer select-none hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span id="fc-program-tag" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Program 1</span>
+            <span id="fc-platform-tag" class="text-xs font-medium text-slate-500 dark:text-slate-400">Arduino UNO</span>
+          </div>
+
+          <div class="my-6 text-center space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Viva Question</p>
+            <h3 id="fc-question" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+
+            <div id="fc-answer-box" class="hidden pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-1.5">Answer</p>
+              <p id="fc-answer" class="text-base sm:text-lg font-medium text-slate-700 dark:text-slate-200"></p>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Rates: DA 10%, HRA 20%, PF 12%.</p>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
-            <div class="text-xs font-semibold text-violet-600 dark:text-violet-400">Program 5 (UDP — Port 8000)</div>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Open <strong>2 terminals</strong>. Start server first:</p>
-            <div class="font-mono text-xs bg-slate-900 text-emerald-400 p-2 rounded-lg">
-              Terminal 1: ./gradeserver<br/>
-              Terminal 2: ./gradeclient
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Grades: &ge;60 A, 50–59 B, 35–49 C, &lt;35 D.</p>
+          <div class="flex items-center justify-center">
+            <span id="fc-tap-hint" class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Click card or press Space to reveal answer</span>
+            </span>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 space-y-1">
-          <div class="font-semibold">Quick Terminal Paste Tips</div>
-          <ul class="list-disc pl-4 space-y-1">
-            <li>Use <strong>Copy Terminal Command (<code>cat &lt;&lt; 'EOF'</code>)</strong> and paste directly into Linux terminal (<kbd class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 font-mono">Ctrl+Shift+V</kbd>) — it creates the file cleanly with zero indentation issues.</li>
-            <li>For Java programs (<code>SHA1.java</code> and <code>Main.java</code>), the filename must match the public class name exactly.</li>
-            <li>Use <code>127.0.0.1</code> when running server &amp; client on the same Linux machine. Press <kbd class="px-1 py-0.5 rounded bg-amber-200/60 dark:bg-amber-900 font-mono">Ctrl+C</kbd> to stop an iterative server.</li>
-          </ul>
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Prev</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="fc-reveal-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm">
+              Reveal Answer
+            </button>
+            <button type="button" id="fc-confident-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Got It</span>
+            </button>
+          </div>
+
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+            <span>Next</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
         </div>
+      </div>
+
+      <!-- Full Viva Q&A List Mode -->
+      <div id="fc-list-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PINOUT CHEAT SHEET ==================== -->
+    <section id="view-cheatsheet" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Last-Minute Pinout &amp; Hardware Cheat Sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Quick reference for every board, GPIO pin, library, baud rate, and logic rule. Click any row to open its full code.</p>
+        </div>
+        <button type="button" id="print-sheet-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 shrink-0 self-start sm:self-auto no-print">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print Cheat Sheet</span>
+        </button>
+      </div>
+
+      <!-- Quick Platform Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Arduino UNO</span>
+            <span class="text-xs font-bold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded-full">10 Progs</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">9600 baud &middot; Analog 0&ndash;1023 &middot; D2&ndash;D5, D8&ndash;D10, A0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">ESP32 &amp; Blynk</span>
+            <span class="text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full">5 Progs</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">BT <code class="text-[11px]">UdayBT</code> (115200) &middot; PIR 13/27 &middot; Blynk V0 &rarr; GPIO 23</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Raspberry Pi</span>
+            <span class="text-xs font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-full">6 Progs</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">BCM Mode &middot; 3.3V GPIO &middot; 14, 15, 23, 24, D4 (GPIO 4)</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Python Data</span>
+            <span class="text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full">1 Prog</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400"><code class="text-[11px]">pandas.read_csv()</code> &middot; <code class="text-[11px]">set_index("location")</code> &middot; <code class="text-[11px]">loc[]</code></p>
+        </div>
+      </div>
+
+      <!-- Cheat Sheet Table -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Program</th>
+                <th class="py-3 px-4">Platform</th>
+                <th class="py-3 px-4">Pins / Interface</th>
+                <th class="py-3 px-4">Libraries &amp; Baud</th>
+                <th class="py-3 px-4">Key Logic to Remember</th>
+              </tr>
+            </thead>
+            <tbody id="cheatsheet-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Inline Confirmation Modal (for Reset Progress) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold">Reset Revision Progress?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">This clears all mastered checkmarks across the 22 programs so you can start a fresh revision pass.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="cancel-reset-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Reset All</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-medium shadow-lg border border-slate-700 dark:border-emerald-500">
-      <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-      <span id="toastMessage">Copied to clipboard!</span>
+    <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-msg">Copied to clipboard</span>
     </div>
   </div>
 
   <script>
+    // ==================== COMPLETE DATA FROM IOT EXTERNAL PDF (ALL 22 PROGRAMS) ====================
     const PROGRAMS = [
       {
-        id: 'bitstuffing',
-        num: '01',
-        category: 'cn',
-        categoryLabel: 'CN Lab',
-        title: 'Bit Stuffing',
-        partA: 'IFCONFIG',
-        lang: 'C',
-        aim: 'To implement Bit Stuffing in C.',
-        logic: 'Whenever five consecutive 1s occur in the input bit stream, the program automatically inserts a 0 after them.',
-        files: [
-          {
-            filename: 'bitstuffing.c',
-            label: 'bitstuffing.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 bitstuffing.c -o bitstuffing',
-            run: './bitstuffing',
-            sample: `Enter number of bits: 8
-Enter the bit stream (0s and 1s): 01111110
-
-Original Data : 01111110
-After Bit Stuffing : 011111010`,
-            code: `#include <stdio.h>
-#include <string.h>
-
-int main(void)
-{
-    int n, i, count = 0, j = 0;
-    char data[1001], stuffed[1201];
-
-    printf("Enter number of bits: ");
-    if (scanf("%d", &n) != 1 || n <= 0 || n > 1000) {
-        printf("Invalid frame size.\\n");
-        return 1;
-    }
-
-    printf("Enter the bit stream (0s and 1s): ");
-    if (scanf("%1000s", data) != 1 || (int)strlen(data) != n) {
-        printf("Error: Number of bits does not match.\\n");
-        return 1;
-    }
-
-    for (i = 0; i < n; i++) {
-        if (data[i] != '0' && data[i] != '1') {
-            printf("Invalid bit stream.\\n");
-            return 1;
-        }
-
-        stuffed[j++] = data[i];
-
-        if (data[i] == '1') {
-            count++;
-            if (count == 5) {
-                stuffed[j++] = '0';
-                count = 0;
-            }
-        } else {
-            count = 0;
-        }
-    }
-
-    stuffed[j] = '\\0';
-
-    printf("\\nOriginal Data : %s", data);
-    printf("\\nAfter Bit Stuffing : %s\\n", stuffed);
-    return 0;
-}`
-          }
-        ]
-      },
-      {
-        id: 'charstuffing',
-        num: '02',
-        category: 'cn',
-        categoryLabel: 'CN Lab',
-        title: 'Character Stuffing',
-        partA: 'NETSTAT',
-        lang: 'C',
-        aim: 'To implement Character Stuffing and Destuffing.',
-        logic: 'Adds starting and ending delimiters around the data. Any occurrence of either delimiter inside the payload is duplicated during stuffing and removed during destuffing.',
-        files: [
-          {
-            filename: 'charstuffing.c',
-            label: 'charstuffing.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 charstuffing.c -o charstuffing',
-            run: './charstuffing',
-            sample: `Enter the data: MVSR
-Enter starting delimiter: $
-Enter ending delimiter: #
-
-Original Data : MVSR
-After Character Stuffing : $MVSR#
-After Character Destuffing : MVSR`,
-            code: `#include <stdio.h>
-#include <string.h>
-
-int main(void)
-{
-    char data[500], stuffed[1002], destuffed[500];
-    char start, end;
-    int i, j = 0, k = 0;
-
-    printf("Enter the data: ");
-    if (scanf("%499s", data) != 1) {
-        printf("Invalid input.\\n");
-        return 1;
-    }
-
-    printf("Enter starting delimiter: ");
-    scanf(" %c", &start);
-    printf("Enter ending delimiter: ");
-    scanf(" %c", &end);
-
-    if (start == end) {
-        printf("Delimiters must be different.\\n");
-        return 1;
-    }
-
-    stuffed[j++] = start;
-
-    for (i = 0; data[i] != '\\0'; i++) {
-        stuffed[j++] = data[i];
-        if (data[i] == start || data[i] == end)
-            stuffed[j++] = data[i];
-    }
-
-    stuffed[j++] = end;
-    stuffed[j] = '\\0';
-
-    printf("\\nOriginal Data : %s", data);
-    printf("\\nAfter Character Stuffing : %s", stuffed);
-
-    /* Character destuffing */
-    for (i = 1; i < j - 1; i++) {
-        destuffed[k++] = stuffed[i];
-        if (stuffed[i] == start || stuffed[i] == end)
-            i++;
-    }
-
-    destuffed[k] = '\\0';
-    printf("\\nAfter Character Destuffing : %s\\n", destuffed);
-    return 0;
-}`
-          }
-        ]
-      },
-      {
-        id: 'distance',
-        num: '03',
-        category: 'cn',
-        categoryLabel: 'CN Lab',
-        title: 'Distance Vector Routing',
-        partA: 'ARP',
-        lang: 'C',
-        aim: 'To implement the Distance Vector Routing Protocol using the Bellman-Ford approach.',
-        logic: 'Each router iteratively compares the direct path with paths through neighboring routers (999 = no link) and keeps the minimum distance and next hop.',
-        files: [
-          {
-            filename: 'distance.c',
-            label: 'distance.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 distance.c -o distance',
-            run: './distance',
-            sample: `Enter number of routers: 3
-Enter cost matrix (999 for no link):
-0 2 7
-2 0 1
-7 1 0
-
-Routing Table for Router 1
-Destination\tNext Hop\tDistance
-1\t\t1\t\t0
-2\t\t2\t\t2
-3\t\t2\t\t3`,
-            code: `#include <stdio.h>
-
-#define MAX 20
-#define INF 999
-
-int main(void)
-{
-    int cost[MAX][MAX], dist[MAX][MAX], next[MAX][MAX];
-    int n, i, j, k, changed;
-
-    printf("Enter number of routers: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX) {
-        printf("Invalid number of routers.\\n");
-        return 1;
-    }
-
-    printf("Enter cost matrix (999 for no link):\\n");
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < n; j++) {
-            if (scanf("%d", &cost[i][j]) != 1 ||
-                cost[i][j] < 0 || cost[i][j] > INF) {
-                printf("Invalid cost.\\n");
-                return 1;
-            }
-            if (i == j)
-                cost[i][j] = 0;
-
-            dist[i][j] = cost[i][j];
-            next[i][j] = (i == j) ? i : j;
-        }
-    }
-
-    /* Distance Vector updates */
-    do {
-        changed = 0;
-        for (i = 0; i < n; i++) {
-            for (j = 0; j < n; j++) {
-                for (k = 0; k < n; k++) {
-                    if (dist[i][k] != INF && dist[k][j] != INF &&
-                        dist[i][j] > dist[i][k] + dist[k][j]) {
-                        dist[i][j] = dist[i][k] + dist[k][j];
-                        next[i][j] = next[i][k];
-                        changed = 1;
-                    }
-                }
-            }
-        }
-    } while (changed);
-
-    /* Display routing tables */
-    for (i = 0; i < n; i++) {
-        printf("\\nRouting Table for Router %d\\n", i + 1);
-        printf("Destination\\tNext Hop\\tDistance\\n");
-        for (j = 0; j < n; j++) {
-            printf("%d\\t\\t", j + 1);
-            if (dist[i][j] == INF)
-                printf("-\\t\\tINF\\n");
-            else
-                printf("%d\\t\\t%d\\n", next[i][j] + 1, dist[i][j]);
-        }
-    }
-    return 0;
-}`
-          }
-        ]
-      },
-      {
-        id: 'tcp-salary',
-        num: '04',
-        category: 'cn',
-        categoryLabel: 'CN Lab',
-        title: 'Iterative TCP Server & Client (Employee Salary)',
-        partA: 'PING',
-        lang: 'C (2 Files)',
-        aim: 'To receive an employee’s basic salary over TCP on port 5000, print it on the server, compute DA (10%), HRA (20%), PF (12%), Gross & Net salary, and send details back to the client.',
-        logic: 'Start server.c in Terminal 1 first, then run client.c in Terminal 2. Uses SOCK_STREAM on 127.0.0.1:5000.',
-        files: [
-          {
-            filename: 'server.c',
-            label: '4(A) server.c — Terminal 1',
-            terminalNote: 'Run this in Terminal 1 FIRST',
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 server.c -o server',
-            run: './server',
-            sample: `Employee Salary Server is running...
-Waiting for clients on port 5000...
-
-Client connected.
-Server received Basic Salary: 20000.00
-Salary details sent to client.`,
-            code: `#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <arpa/inet.h>
-
-#define PORT 5000
-#define BUFFER_SIZE 1024
-
-int main(void)
-{
-    int server_fd, client_fd;
-    struct sockaddr_in server_addr, client_addr;
-    socklen_t addr_len;
-    char buffer[BUFFER_SIZE], result[BUFFER_SIZE];
-    double basic, da, hra, pf, gross, net;
-    ssize_t n;
-
-    server_fd = socket(AF_INET, SOCK_STREAM, 0);
-    if (server_fd < 0) {
-        perror("Socket creation failed");
-        return 1;
-    }
-
-    int opt = 1;
-    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
-
-    memset(&server_addr, 0, sizeof(server_addr));
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(PORT);
-
-    if (bind(server_fd, (struct sockaddr *)&server_addr,
-             sizeof(server_addr)) < 0) {
-        perror("Bind failed");
-        close(server_fd);
-        return 1;
-    }
-
-    if (listen(server_fd, 5) < 0) {
-        perror("Listen failed");
-        close(server_fd);
-        return 1;
-    }
-
-    printf("Employee Salary Server is running...\\n");
-    printf("Waiting for clients on port %d...\\n", PORT);
-
-    /* Iterative TCP server */
-    while (1) {
-        addr_len = sizeof(client_addr);
-        client_fd = accept(server_fd, (struct sockaddr *)&client_addr,
-                           &addr_len);
-        if (client_fd < 0) {
-            perror("Accept failed");
-            continue;
-        }
-
-        n = recv(client_fd, buffer, sizeof(buffer) - 1, 0);
-        if (n <= 0) {
-            printf("Client disconnected or receive failed.\\n");
-            close(client_fd);
-            continue;
-        }
-        buffer[n] = '\\0';
-
-        char *endptr;
-        basic = strtod(buffer, &endptr);
-        while (*endptr == ' ' || *endptr == '\\n' || *endptr == '\\r' ||
-               *endptr == '\\t')
-            endptr++;
-
-        if (endptr == buffer || *endptr != '\\0' ||
-            basic < 0.0 || basic > 1000000000.0) {
-            snprintf(result, sizeof(result), "Invalid salary entered.");
-            send(client_fd, result, strlen(result), 0);
-            close(client_fd);
-            continue;
-        }
-
-        printf("\\nClient connected.\\n");
-        printf("Server received Basic Salary: %.2f\\n", basic);
-
-        da = basic * 0.10;
-        hra = basic * 0.20;
-        pf = basic * 0.12;
-        gross = basic + da + hra;
-        net = gross - pf;
-
-        snprintf(result, sizeof(result),
-                 "\\nEMPLOYEE SALARY DETAILS\\n"
-                 "Basic Salary : %.2f\\n"
-                 "DA (10%%)     : %.2f\\n"
-                 "HRA (20%%)    : %.2f\\n"
-                 "PF (12%%)     : %.2f\\n"
-                 "Gross Salary : %.2f\\n"
-                 "Net Salary   : %.2f\\n",
-                 basic, da, hra, pf, gross, net);
-
-        send(client_fd, result, strlen(result), 0);
-        printf("Salary details sent to client.\\n");
-        close(client_fd);
-    }
-
-    close(server_fd);
-    return 0;
-}`
-          },
-          {
-            filename: 'client.c',
-            label: '4(B) client.c — Terminal 2',
-            terminalNote: 'Run this in Terminal 2 AFTER starting ./server',
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 client.c -o client',
-            run: './client',
-            sample: `Enter Basic Salary: 20000
-
-Employee Salary Details:
-EMPLOYEE SALARY DETAILS
-Basic Salary : 20000.00
-DA (10%)     : 2000.00
-HRA (20%)    : 4000.00
-PF (12%)     : 2400.00
-Gross Salary : 26000.00
-Net Salary   : 23600.00`,
-            code: `#include <stdio.h>
-#include <string.h>
-#include <unistd.h>
-#include <arpa/inet.h>
-
-#define PORT 5000
-#define BUFFER_SIZE 1024
-
-int main(void)
-{
-    int sockfd;
-    struct sockaddr_in server_addr;
-    char buffer[100], result[BUFFER_SIZE];
-    ssize_t n;
-
-    sockfd = socket(AF_INET, SOCK_STREAM, 0);
-    if (sockfd < 0) {
-        perror("Socket creation failed");
-        return 1;
-    }
-
-    memset(&server_addr, 0, sizeof(server_addr));
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_port = htons(PORT);
-
-    if (inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr) != 1) {
-        printf("Invalid IP address.\\n");
-        close(sockfd);
-        return 1;
-    }
-
-    if (connect(sockfd, (struct sockaddr *)&server_addr,
-                sizeof(server_addr)) < 0) {
-        perror("Connect failed");
-        close(sockfd);
-        return 1;
-    }
-
-    printf("Enter Basic Salary: ");
-    if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
-        close(sockfd);
-        return 1;
-    }
-
-    if (send(sockfd, buffer, strlen(buffer), 0) < 0) {
-        perror("Send failed");
-        close(sockfd);
-        return 1;
-    }
-
-    n = recv(sockfd, result, sizeof(result) - 1, 0);
-    if (n > 0) {
-        result[n] = '\\0';
-        printf("\\nEmployee Salary Details:\\n%s", result);
-    } else {
-        printf("No response from server.\\n");
-    }
-
-    close(sockfd);
-    return 0;
-}`
-          }
-        ]
-      },
-      {
-        id: 'udp-grade',
-        num: '05',
-        category: 'cn',
-        categoryLabel: 'CN Lab',
-        title: 'Iterative UDP Server & Client (Student Grade)',
-        partA: 'FINGER',
-        lang: 'C (2 Files)',
-        aim: 'To receive a student’s percentage using connectionless UDP on port 8000, calculate the grade (A: >=60, B: 50–59, C: 35–49, D: <35), and reply to the client.',
-        logic: 'Start gradeserver.c in Terminal 1 first, then run gradeclient.c in Terminal 2. Uses SOCK_DGRAM with recvfrom() and sendto().',
-        files: [
-          {
-            filename: 'gradeserver.c',
-            label: '5(A) gradeserver.c — Terminal 1',
-            terminalNote: 'Run this in Terminal 1 FIRST',
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 gradeserver.c -o gradeserver',
-            run: './gradeserver',
-            sample: `UDP Student Grade Server Started...
-Server received percentage: 80`,
-            code: `#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <arpa/inet.h>
-
-#define PORT 8000
-
-int main(void)
-{
-    int sockfd, percentage;
-    struct sockaddr_in server_addr, client_addr;
-    socklen_t client_len;
-    char buffer[100], result[100];
-    ssize_t n;
-
-    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
-    if (sockfd < 0) {
-        perror("Socket creation failed");
-        return 1;
-    }
-
-    memset(&server_addr, 0, sizeof(server_addr));
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(PORT);
-
-    if (bind(sockfd, (struct sockaddr *)&server_addr,
-             sizeof(server_addr)) < 0) {
-        perror("Bind failed");
-        close(sockfd);
-        return 1;
-    }
-
-    printf("UDP Student Grade Server Started...\\n");
-
-    /* Iterative UDP server */
-    while (1) {
-        client_len = sizeof(client_addr);
-        n = recvfrom(sockfd, buffer, sizeof(buffer) - 1, 0,
-                     (struct sockaddr *)&client_addr, &client_len);
-        if (n < 0) {
-            perror("Receive failed");
-            continue;
-        }
-        buffer[n] = '\\0';
-        printf("Server received percentage: %s\\n", buffer);
-
-        char *endptr;
-        long value = strtol(buffer, &endptr, 10);
-        while (*endptr == ' ' || *endptr == '\\n' || *endptr == '\\r' ||
-               *endptr == '\\t')
-            endptr++;
-
-        if (endptr == buffer || *endptr != '\\0' || value < 0 || value > 100) {
-            snprintf(result, sizeof(result),
-                     "Invalid percentage. Enter 0 to 100.");
-        } else {
-            percentage = (int)value;
-            if (percentage >= 60)
-                snprintf(result, sizeof(result), "YOU HAVE PASSED IN A GRADE");
-            else if (percentage >= 50)
-                snprintf(result, sizeof(result), "YOU HAVE PASSED IN B GRADE");
-            else if (percentage >= 35)
-                snprintf(result, sizeof(result), "YOU HAVE PASSED IN C GRADE");
-            else
-                snprintf(result, sizeof(result), "YOU HAVE PASSED IN D GRADE");
-        }
-
-        if (sendto(sockfd, result, strlen(result) + 1, 0,
-                   (struct sockaddr *)&client_addr, client_len) < 0)
-            perror("Send failed");
-    }
-
-    close(sockfd);
-    return 0;
-}`
-          },
-          {
-            filename: 'gradeclient.c',
-            label: '5(B) gradeclient.c — Terminal 2',
-            terminalNote: 'Run this in Terminal 2 AFTER starting ./gradeserver',
-            lang: 'c',
-            compile: 'gcc -Wall -Wextra -std=c11 gradeclient.c -o gradeclient',
-            run: './gradeclient',
-            sample: `Enter Student Percentage: 80
-
-Student Grade: YOU HAVE PASSED IN A GRADE`,
-            code: `#include <stdio.h>
-#include <string.h>
-#include <unistd.h>
-#include <arpa/inet.h>
-
-#define PORT 8000
-#define BUFFER_SIZE 100
-
-int main(void)
-{
-    int sockfd;
-    struct sockaddr_in server_addr;
-    socklen_t server_len;
-    char percentage[BUFFER_SIZE], result[BUFFER_SIZE];
-    ssize_t n;
-
-    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
-    if (sockfd < 0) {
-        perror("Socket creation failed");
-        return 1;
-    }
-
-    memset(&server_addr, 0, sizeof(server_addr));
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_port = htons(PORT);
-
-    if (inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr) != 1) {
-        printf("Invalid IP address.\\n");
-        close(sockfd);
-        return 1;
-    }
-
-    printf("Enter Student Percentage: ");
-    if (fgets(percentage, sizeof(percentage), stdin) == NULL) {
-        close(sockfd);
-        return 1;
-    }
-
-    server_len = sizeof(server_addr);
-    if (sendto(sockfd, percentage, strlen(percentage), 0,
-               (struct sockaddr *)&server_addr, server_len) < 0) {
-        perror("Send failed");
-        close(sockfd);
-        return 1;
-    }
-
-    n = recvfrom(sockfd, result, sizeof(result) - 1, 0,
-                 (struct sockaddr *)&server_addr, &server_len);
-    if (n < 0) {
-        perror("Receive failed");
-        close(sockfd);
-        return 1;
-    }
-
-    result[n] = '\\0';
-    printf("\\nStudent Grade: %s\\n", result);
-    close(sockfd);
-    return 0;
-}`
-          }
-        ]
-      },
-      {
-        id: 'caesar',
-        num: '06',
-        category: 'ns',
-        categoryLabel: 'NS Lab',
-        title: 'Caesar Cipher',
-        partA: null,
-        lang: 'C',
-        aim: 'To encrypt and decrypt a message using the Caesar Cipher substitution technique.',
-        logic: 'Shifts each alphabetic character (a–z, A–Z) forward by the shift key modulo 26 for encryption, and by 26 - (shift % 26) for decryption.',
-        files: [
-          {
-            filename: 'caesar.c',
-            label: 'caesar.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc caesar.c -o caesar',
-            run: './caesar',
-            sample: `Enter a message to encrypt: Hello World
-Enter shift amount: 3
-Encrypted message: Khoor Zruog
-Decrypted message: Hello World`,
-            code: `#include <stdio.h>
-#include <string.h>
-
-void encrypt(char text[], int shift)
-{
-    int i;
-    shift = (shift % 26 + 26) % 26;
-    for (i = 0; text[i] != '\\0'; i++)
-    {
-        if (text[i] >= 'a' && text[i] <= 'z')
-            text[i] = (text[i] - 'a' + shift) % 26 + 'a';
-        else if (text[i] >= 'A' && text[i] <= 'Z')
-            text[i] = (text[i] - 'A' + shift) % 26 + 'A';
-    }
+        id: 1,
+        title: "Control an LED using Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To switch an LED ON and OFF repeatedly using Arduino UNO.",
+        pins: "LED → Digital Pin 3 (via resistor) & GND",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "pinMode(OUTPUT), digitalWrite HIGH/LOW, delay(1000)",
+        code: `#define led 3
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
 }
 
-void decrypt(char text[], int shift)
-{
-    encrypt(text, 26 - (shift % 26));
-}
+void loop() {
+  digitalWrite(led, HIGH);
+  Serial.println("led is ON");
+  delay(1000);
 
-int main()
-{
-    char text[100];
-    int shift;
-    printf("Enter a message to encrypt: ");
-    fgets(text, sizeof(text), stdin);
-    text[strcspn(text, "\\n")] = '\\0';
-    printf("Enter shift amount: ");
-    scanf("%d", &shift);
-    encrypt(text, shift);
-    printf("Encrypted message: %s\\n", text);
-    decrypt(text, shift);
-    printf("Decrypted message: %s\\n", text);
-    return 0;
-}`
-          }
+  digitalWrite(led, LOW);
+  Serial.println("led is OFF");
+  delay(1000);
+}`,
+        explanations: [
+          "LED anode is connected to digital pin 3 through a current-limiting resistor; cathode goes to GND.",
+          "pinMode() configures the pin as output. digitalWrite() sets it HIGH or LOW.",
+          "delay(1000) pauses the program for one second.",
+          "Serial Monitor displays the LED status at 9600 baud."
+        ],
+        viva: [
+          { q: "What is the purpose of pinMode()?", a: "It sets a pin as INPUT or OUTPUT." },
+          { q: "What does HIGH mean?", a: "It sets the digital output to logic HIGH." },
+          { q: "What is the use of delay(1000)?", a: "It pauses execution for 1000 milliseconds." }
         ]
       },
       {
-        id: 'diffie',
-        num: '07',
-        category: 'ns',
-        categoryLabel: 'NS Lab',
-        title: 'Diffie-Hellman Key Exchange',
-        partA: null,
-        lang: 'C',
-        aim: 'To implement the Diffie-Hellman key exchange algorithm between User A and User B.',
-        logic: 'Computes public keys x = g^a mod p and y = g^b mod p, exchanges them, and derives the identical shared secret key ka = y^a mod p and kb = x^b mod p.',
-        files: [
-          {
-            filename: 'diffie.c',
-            label: 'diffie.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc diffie.c -o diffie',
-            run: './diffie',
-            sample: `Enter prime number p: 23
-Enter primitive root g: 5
-Enter private key of User A: 6
-Enter private key of User B: 15
+        id: 2,
+        title: "Control a buzzer using Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To turn a buzzer ON and OFF repeatedly and display its status.",
+        pins: "Buzzer (+) → Digital Pin 3, (-) → GND",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "HIGH activates buzzer, LOW deactivates, 1s interval",
+        code: `#define buzzer 3
 
-Public key of User A: 8
-Public key of User B: 19
-
-User A sends public key 8 to User B
-User B sends public key 19 to User A
-
-Secret key of User A: 2
-Secret key of User B: 2`,
-            code: `#include <stdio.h>
-
-int power(int a, int b, int p)
-{
-    int result = 1, i;
-    for (i = 0; i < b; i++)
-        result = (result * a) % p;
-    return result;
+void setup() {
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
 }
 
-int main()
-{
-    int p, g, a, b, x, y, ka, kb;
-    printf("Enter prime number p: ");
-    scanf("%d", &p);
-    printf("Enter primitive root g: ");
-    scanf("%d", &g);
-    printf("Enter private key of User A: ");
-    scanf("%d", &a);
-    printf("Enter private key of User B: ");
-    scanf("%d", &b);
-    x = power(g, a, p);
-    y = power(g, b, p);
-    printf("\\nPublic key of User A: %d", x);
-    printf("\\nPublic key of User B: %d", y);
-    printf("\\n\\nUser A sends public key %d to User B", x);
-    printf("\\nUser B sends public key %d to User A", y);
-    ka = power(y, a, p);
-    kb = power(x, b, p);
-    printf("\\n\\nSecret key of User A: %d", ka);
-    printf("\\nSecret key of User B: %d\\n", kb);
-    return 0;
-}`
-          }
+void loop() {
+  digitalWrite(buzzer, HIGH);
+  Serial.println("buzzer is ON");
+  delay(1000);
+
+  digitalWrite(buzzer, LOW);
+  Serial.println("buzzer is OFF");
+  delay(1000);
+}`,
+        explanations: [
+          "Buzzer signal/positive pin is connected to digital pin 3; the other pin is connected to GND (check the module polarity).",
+          "HIGH activates the buzzer and LOW deactivates it.",
+          "The ON and OFF states each last one second.",
+          "Serial.begin(9600) starts serial communication."
+        ],
+        viva: [
+          { q: "What is a buzzer?", a: "An output device that produces sound." },
+          { q: "What does digitalWrite() do?", a: "It writes HIGH or LOW to a digital output pin." }
         ]
       },
       {
-        id: 'sha1',
-        num: '08',
-        category: 'ns',
-        categoryLabel: 'NS Lab',
-        title: 'SHA-1 Hash Generator',
-        partA: null,
-        lang: 'Java',
-        aim: 'To compute the SHA-1 message digest (160-bit hexadecimal hash) of an input string in Java.',
-        logic: 'Uses java.security.MessageDigest with "SHA-1" and prints each byte formatted as two uppercase hex digits (%02X). File must be saved as SHA1.java.',
-        files: [
-          {
-            filename: 'SHA1.java',
-            label: 'SHA1.java',
-            terminalNote: 'Class name is public class SHA1 — file must be SHA1.java',
-            lang: 'java',
-            compile: 'javac SHA1.java',
-            run: 'java SHA1',
-            sample: `Enter text: hello
-SHA-1 Hash: AAF4C61DDCC5E8A2DABEDE0F3B482CD9AEA9434D`,
-            code: `import java.security.*;
-import java.util.Scanner;
+        id: 3,
+        title: "Control a relay using Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To switch a relay module ON and OFF using Arduino UNO.",
+        pins: "Relay IN → Digital Pin 3 & GND",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "Electrically operated switch controlled via Pin 3",
+        code: `#define relay 3
 
-public class SHA1 {
-    public static void main(String[] args) {
-        try {
-            Scanner sc = new Scanner(System.in);
-            System.out.print("Enter text: ");
-            String input = sc.nextLine();
-            MessageDigest md = MessageDigest.getInstance("SHA-1");
-            byte[] hash = md.digest(input.getBytes());
-            System.out.print("SHA-1 Hash: ");
-            for (byte b : hash)
-                System.out.printf("%02X", b & 0xff);
-            System.out.println();
-            sc.close();
-        } catch (Exception e) {
-            System.out.println("Exception: " + e);
-        }
-    }
-}`
-          }
+void setup() {
+  pinMode(relay, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(relay, HIGH);
+  Serial.println("relay is ON");
+  delay(1000);
+
+  digitalWrite(relay, LOW);
+  Serial.println("relay is OFF");
+  delay(1000);
+}`,
+        explanations: [
+          "The relay module input is connected to digital pin 3 and GND; power it according to the module rating.",
+          "HIGH and LOW control the relay module input.",
+          "A relay is an electrically operated switch used to control a separate circuit.",
+          "Do not connect mains voltage on a breadboard; use proper isolation and supervision."
+        ],
+        viva: [
+          { q: "What is a relay?", a: "An electrically operated switch." },
+          { q: "Why use a relay?", a: "To control a higher-power or separate circuit using a low-power control signal." }
         ]
       },
       {
-        id: 'rsa',
-        num: '09',
-        category: 'ns',
-        categoryLabel: 'NS Lab',
-        title: 'RSA Encryption & Decryption',
-        partA: null,
-        lang: 'C',
-        aim: 'To implement RSA public-key encryption and decryption in C.',
-        logic: 'Uses p = 17, q = 19, n = 323, phi = 288, e = 5, computes private exponent d such that (d * e) % phi == 1, then encrypts and decrypts each character of the message.',
-        files: [
-          {
-            filename: 'rsa.c',
-            label: 'rsa.c',
-            terminalNote: null,
-            lang: 'c',
-            compile: 'gcc rsa.c -o rsa',
-            run: './rsa',
-            sample: `Public Key: {5, 323}
-Private Key: {173, 323}
-Enter message: HI
-Encrypted message: 25 270
-Decrypted message: HI`,
-            code: `#include <stdio.h>
-#include <string.h>
+        id: 4,
+        title: "Switch to control an LED using Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To interface a switch and control an LED according to the switch input.",
+        pins: "Switch → Digital Pin 3, LED → Digital Pin 5",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "digitalRead(sw) == 0 → LED ON (active LOW)",
+        code: `#define sw 3
+#define led 5
 
-int p = 17, q = 19, n, phi, e = 5, d;
-char msg[100];
+int sw_value;
 
-int power(int a, int b, int n)
-{
-    int r = 1, i;
-    for (i = 0; i < b; i++)
-        r = (r * a) % n;
-    return r;
+void setup() {
+  pinMode(sw, INPUT);
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
 }
 
-void check()
-{
-    d = 1;
-    while ((d * e) % phi != 1)
-        d++;
-}
+void loop() {
+  sw_value = digitalRead(sw);
 
-void encrypt()
-{
-    int i;
-    printf("Encrypted message: ");
-    for (i = 0; msg[i] != '\\0' && msg[i] != '\\n'; i++)
-        printf("%d ", power((unsigned char)msg[i], e, n));
-    printf("\\n");
-}
+  Serial.println("sw_value");
+  Serial.println(sw_value);
 
-void decrypt()
-{
-    int i, c, m;
-    printf("Decrypted message: ");
-    for (i = 0; msg[i] != '\\0' && msg[i] != '\\n'; i++)
-    {
-        c = power((unsigned char)msg[i], e, n);
-        m = power(c, d, n);
-        printf("%c", m);
-    }
-    printf("\\n");
-}
-
-int main()
-{
-    n = p * q;
-    phi = (p - 1) * (q - 1);
-    check();
-    printf("Public Key: {%d, %d}\\n", e, n);
-    printf("Private Key: {%d, %d}\\n", d, n);
-    printf("Enter message: ");
-    fgets(msg, sizeof(msg), stdin);
-    encrypt();
-    decrypt();
-    return 0;
-}`
-          }
+  if (sw_value == 0) {
+    digitalWrite(led, HIGH);
+    Serial.println("led is ON");
+    delay(1000);
+  } else {
+    digitalWrite(led, LOW);
+    Serial.println("led is OFF");
+    delay(1000);
+  }
+}`,
+        explanations: [
+          "Switch is connected to digital pin 3 and LED to digital pin 5.",
+          "digitalRead(sw) reads the switch state (LOW = 0, HIGH = 1).",
+          "In this source program, a LOW input turns the LED ON; a HIGH input turns it OFF.",
+          "A suitable pull-up or pull-down arrangement is needed to prevent a floating input."
+        ],
+        viva: [
+          { q: "What does digitalRead() return?", a: "HIGH or LOW." },
+          { q: "What is a floating input?", a: "An input not held at a defined logic level." },
+          { q: "Why use a pull-up resistor?", a: "To keep the input at a stable default HIGH level." }
         ]
       },
       {
-        id: 'md5',
-        num: '10',
-        category: 'ns',
-        categoryLabel: 'NS Lab',
-        title: 'MD5 Hash Generator',
-        partA: null,
-        lang: 'Java',
-        aim: 'To compute the 32-character hexadecimal MD5 hash of an input string in Java.',
-        logic: 'Uses MessageDigest.getInstance("MD5"), converts digest bytes with BigInteger(1, hash).toString(16), and left-pads with 0s to 32 hex chars. File must be saved as Main.java.',
-        files: [
-          {
-            filename: 'Main.java',
-            label: 'Main.java',
-            terminalNote: 'Class name is public class Main — file must be Main.java',
-            lang: 'java',
-            compile: 'javac Main.java',
-            run: 'java Main',
-            sample: `Enter text: hello
-MD5 Hash: 5d41402abc4b2a76b9719d911017c592`,
-            code: `import java.math.BigInteger;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Scanner;
+        id: 5,
+        title: "Interface multiple LEDs with Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To interface three LEDs with Arduino UNO and control them one after another.",
+        pins: "LEDs → Digital Pins 3, 4, 5 (with resistors)",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "Sequential blink of 3 LEDs (1s ON, 1s OFF each)",
+        code: `#define led 3
+#define led1 4
+#define led2 5
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter text: ");
-        String input = sc.nextLine();
-        System.out.println("MD5 Hash: " + md5(input));
-        sc.close();
+void setup() {
+  pinMode(led, OUTPUT);
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(led, HIGH);
+  Serial.println("led is ON");
+  delay(1000);
+  digitalWrite(led, LOW);
+  Serial.println("led is OFF");
+  delay(1000);
+
+  digitalWrite(led1, HIGH);
+  Serial.println("led1 is ON");
+  delay(1000);
+  digitalWrite(led1, LOW);
+  Serial.println("led1 is OFF");
+  delay(1000);
+
+  digitalWrite(led2, HIGH);
+  Serial.println("led2 is ON");
+  delay(1000);
+  digitalWrite(led2, LOW);
+  Serial.println("led2 is OFF");
+  delay(1000);
+}`,
+        explanations: [
+          "Three LEDs are connected to digital pins 3, 4 and 5, each with a current-limiting resistor.",
+          "All three pins are configured as OUTPUT in setup().",
+          "The loop switches each LED ON and OFF in sequence.",
+          "Each state is held for one second."
+        ],
+        viva: [
+          { q: "How many LEDs are controlled?", a: "Three." },
+          { q: "What is the purpose of setup()?", a: "It runs once to initialize pins and communication." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Interface DHT11 sensor with Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To read temperature and humidity from a DHT11 sensor and display the values on the Serial Monitor.",
+        pins: "DHT11 Data → Digital Pin 2, VCC & GND",
+        libraries: "DHT.h",
+        baud: "9600",
+        keyLogic: "readHumidity(), readTemperature(), check isnan()",
+        code: `#include <DHT.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+DHT d1(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);
+  d1.begin();
+  Serial.println("DHT11 test");
+}
+
+void loop() {
+  delay(1000);
+
+  float h = d1.readHumidity();
+  float t = d1.readTemperature();
+
+  if (isnan(t) || isnan(h)) {
+    Serial.println("DHT is failed to sense data");
+    return;
+  } else {
+    Serial.print("Humidity is: ");
+    Serial.println(h);
+
+    Serial.print("Temperature is: ");
+    Serial.println(t);
+  }
+}`,
+        explanations: [
+          "DHT11 data pin is connected to Arduino digital pin 2; connect VCC and GND correctly.",
+          "The DHT library is included and the sensor object is created using its pin and type.",
+          "readHumidity() returns humidity and readTemperature() returns temperature in Celsius.",
+          "isnan() checks whether a reading is invalid."
+        ],
+        viva: [
+          { q: "What does DHT stand for?", a: "Digital Humidity and Temperature sensor." },
+          { q: "What is isnan()?", a: "A function that checks whether a value is Not a Number." },
+          { q: "Why is d1.begin() used?", a: "To initialize the sensor." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Interface a potentiometer with Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To read the analog value of a potentiometer using analog pin A0.",
+        pins: "Middle pin → A0, Outer pins → 5V & GND",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "analogRead(A0) returns 0–1023 (10-bit ADC)",
+        code: `const int pot = A0;
+int pot_value = 0;
+
+void setup() {
+  Serial.begin(9600);
+  delay(100);
+}
+
+void loop() {
+  pot_value = analogRead(pot);
+
+  Serial.print("Pot value is: ");
+  Serial.println(pot_value);
+}`,
+        explanations: [
+          "Connect the potentiometer's two outer terminals to 5V and GND, and its middle terminal to A0.",
+          "analogRead(A0) reads the analog voltage.",
+          "On a standard Arduino UNO, analogRead() returns a value from 0 to 1023.",
+          "The result is printed continuously on the Serial Monitor."
+        ],
+        viva: [
+          { q: "What is a potentiometer?", a: "A variable resistor." },
+          { q: "What is the analogRead() range on UNO?", a: "0 to 1023." },
+          { q: "What is A0?", a: "An analog input pin." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Interface a TFT display with Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To initialize a TFT display and display coloured text using Arduino UNO.",
+        pins: "CS → 10, DC → 9, RST → 8 (SPI bus)",
+        libraries: "TFT.h, SPI.h",
+        baud: "9600",
+        keyLogic: "begin(), background(), stroke(R,G,B), text()",
+        sourceNote: "Source screenshot showed a partly obscured text() line and colour comments that did not match the RGB order. This version uses a clear example string and consistent RGB order.",
+        code: `#include <TFT.h>
+#include <SPI.h>
+
+#define cs 10
+#define dc 9
+#define rst 8
+
+TFT TFTScreen = TFT(cs, dc, rst);
+
+void setup() {
+  Serial.begin(9600);
+  TFTScreen.begin();
+  TFTScreen.background(0, 0, 0);
+  TFTScreen.setTextSize(2);
+}
+
+void loop() {
+  int RedRandom = random(0, 255);
+  int GreenRandom = random(0, 255);
+  int BlueRandom = random(0, 255);
+
+  TFTScreen.stroke(RedRandom, GreenRandom, BlueRandom);
+  TFTScreen.text("UNO", 6, 37);
+
+  delay(1000);
+}`,
+        explanations: [
+          "The TFT display uses chip-select pin 10, data/command pin 9 and reset pin 8 in this program.",
+          "TFT.h and SPI.h provide display and SPI communication support.",
+          "begin() initializes the display; background() sets the background colour.",
+          "stroke(R, G, B) selects a drawing/text colour and text() prints text at screen coordinates."
+        ],
+        viva: [
+          { q: "What is TFT?", a: "Thin-Film Transistor display." },
+          { q: "What is SPI?", a: "Serial Peripheral Interface, a synchronous serial communication bus." },
+          { q: "What are RGB values?", a: "Red, green and blue colour intensity values, commonly 0–255." }
+        ]
+      },
+      {
+        id: 9,
+        title: "Interface a PIR sensor with ESP32",
+        platform: "ESP32",
+        lang: "cpp",
+        aim: "To detect movement using a PIR sensor and indicate detection using a buzzer.",
+        pins: "PIR → GPIO 13, Buzzer → GPIO 27",
+        libraries: "Built-in ESP32",
+        baud: "9600",
+        keyLogic: "PIR_value == 0 triggers buzzer HIGH (check active logic)",
+        code: `#define PIR 13
+#define buzzer 27
+
+int PIR_value;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  PIR_value = digitalRead(PIR);
+
+  if (PIR_value == 0) {
+    digitalWrite(buzzer, HIGH);
+    Serial.println("Object is detected");
+  } else {
+    digitalWrite(buzzer, LOW);
+    Serial.println("Object is not detected");
+  }
+}`,
+        explanations: [
+          "PIR output is connected to ESP32 GPIO 13 and buzzer control to GPIO 27.",
+          "digitalRead() reads the sensor output.",
+          "The supplied source treats LOW (0) as detection and activates the buzzer.",
+          "Many PIR modules indicate motion with HIGH; check the actual module and adjust the condition if required."
+        ],
+        viva: [
+          { q: "What is PIR?", a: "Passive Infrared sensor." },
+          { q: "What does a PIR sensor detect?", a: "Changes in infrared radiation, commonly caused by moving people or animals." },
+          { q: "Why is the output logic worth checking?", a: "Different modules may use different active logic." }
+        ]
+      },
+      {
+        id: 10,
+        title: "Bluetooth communication with ESP32",
+        platform: "ESP32",
+        lang: "cpp",
+        aim: "To exchange serial data between ESP32 Bluetooth and the Serial Monitor.",
+        pins: "Built-in Bluetooth Classic (UdayBT)",
+        libraries: "BluetoothSerial.h",
+        baud: "115200",
+        keyLogic: "Bidirectional bridge between Serial and SerialBT",
+        code: `#include <BluetoothSerial.h>
+
+BluetoothSerial SerialBT;
+
+void setup() {
+  Serial.begin(115200);
+  SerialBT.begin("UdayBT");
+  Serial.println("The device is ready for operation");
+}
+
+void loop() {
+  if (Serial.available()) {
+    SerialBT.write(Serial.read());
+  }
+
+  if (SerialBT.available()) {
+    Serial.write(SerialBT.read());
+  }
+
+  delay(100);
+}`,
+        explanations: [
+          "BluetoothSerial.h enables Bluetooth Classic serial communication on supported ESP32 boards.",
+          "SerialBT.begin() starts the Bluetooth device with the name UdayBT.",
+          "Data received from USB Serial is forwarded to Bluetooth, and Bluetooth data is forwarded to USB Serial.",
+          "Both serial channels operate at the configured baud rate for USB Serial."
+        ],
+        viva: [
+          { q: "What is Bluetooth?", a: "A short-range wireless communication technology." },
+          { q: "What is SerialBT?", a: "The Bluetooth serial interface object." },
+          { q: "What is baud rate here?", a: "115200 for the USB Serial connection." }
+        ]
+      },
+      {
+        id: 11,
+        title: "Control an LED using Bluetooth and ESP32",
+        platform: "ESP32",
+        lang: "cpp",
+        aim: "To switch an LED ON or OFF by sending characters over Bluetooth.",
+        pins: "LED → GPIO 3 (verify board UART RX), BT: UdayBT",
+        libraries: "BluetoothSerial.h",
+        baud: "115200",
+        keyLogic: "Char '1' → LED ON, Char '0' → LED OFF",
+        code: `#include <BluetoothSerial.h>
+
+BluetoothSerial SerialBT;
+#define led 3
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(115200);
+  SerialBT.begin("UdayBT");
+  Serial.println("The device is ready for operation");
+}
+
+void loop() {
+  if (SerialBT.available()) {
+    char x = SerialBT.read();
+
+    if (x == '1') {
+      digitalWrite(led, HIGH);
+      Serial.println("Led is ON");
+    } else if (x == '0') {
+      digitalWrite(led, LOW);
+      Serial.println("Led is OFF");
     }
 
-    public static String md5(String input) {
-        if (input == null)
-            return null;
-        try {
-            MessageDigest digest = MessageDigest.getInstance("MD5");
-            byte[] hash = digest.digest(input.getBytes());
-            String result = new BigInteger(1, hash).toString(16);
-            while (result.length() < 32)
-                result = "0" + result;
-            return result;
-        }
-        catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-}`
-          }
+    delay(100);
+  }
+}`,
+        explanations: [
+          "Pair a phone with the ESP32 Bluetooth device named UdayBT and send character 1 or 0.",
+          "SerialBT.available() checks whether Bluetooth data is waiting.",
+          "SerialBT.read() reads one character.",
+          "Character '1' turns the LED ON and character '0' turns it OFF.",
+          "GPIO 3 is retained from the supplied source; verify that this pin is suitable for the exact ESP32 board because GPIO3 is commonly used for UART RX."
+        ],
+        viva: [
+          { q: "What is the difference between '1' and 1?", a: "'1' is a character; 1 is an integer." },
+          { q: "What does SerialBT.read() do?", a: "Reads one received Bluetooth byte/character." },
+          { q: "What is pairing?", a: "Establishing a connection between Bluetooth devices." }
+        ]
+      },
+      {
+        id: 12,
+        title: "Interface DHT11 with ESP32 using Bluetooth",
+        platform: "ESP32",
+        lang: "cpp",
+        aim: "To read temperature and humidity using DHT11 and send the readings through Bluetooth and Serial Monitor.",
+        pins: "DHT11 Data → GPIO 2, BT: UdayBT",
+        libraries: "BluetoothSerial.h, DHT.h",
+        baud: "115200",
+        keyLogic: "Reads DHT11 every 2s, sends to SerialBT & Serial",
+        code: `#include <BluetoothSerial.h>
+#include <DHT.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+BluetoothSerial SerialBT;
+DHT d1(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  SerialBT.begin("UdayBT");
+  d1.begin();
+  Serial.println("The device is ready for operation");
+}
+
+void loop() {
+  float t = d1.readTemperature();
+  float h = d1.readHumidity();
+
+  if (isnan(t) || isnan(h)) {
+    SerialBT.println("Device failed to sense data");
+    Serial.println("Device failed to sense data");
+    return;
+  } else {
+    SerialBT.print("Temperature is: ");
+    SerialBT.println(t);
+    SerialBT.print("Humidity is: ");
+    SerialBT.println(h);
+
+    Serial.print("Temperature is: ");
+    Serial.println(t);
+    Serial.print("Humidity is: ");
+    Serial.println(h);
+  }
+
+  delay(2000);
+}`,
+        explanations: [
+          "DHT11 data pin is connected to ESP32 GPIO 2.",
+          "The program initializes Bluetooth and the DHT11 sensor.",
+          "Temperature and humidity are read and checked using isnan().",
+          "Valid readings are sent to both Bluetooth and the Serial Monitor every two seconds."
+        ],
+        viva: [
+          { q: "Which library is used for DHT11?", a: "DHT.h." },
+          { q: "Why is delay(2000) used?", a: "To wait two seconds between readings." },
+          { q: "Where are readings sent?", a: "To Bluetooth and the Serial Monitor." }
+        ]
+      },
+      {
+        id: 13,
+        title: "Interface DHT11 sensor with TFT display using Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To read temperature and humidity from DHT11 and display the readings on a TFT screen.",
+        pins: "DHT11 → D2 | TFT CS → 10, DC → 9, RST → 8",
+        libraries: "DHT.h, TFT.h, SPI.h",
+        baud: "9600",
+        keyLogic: "Reads DHT11 & renders Temp/Humidity on TFT",
+        code: `#include <DHT.h>
+#include <TFT.h>
+#include <SPI.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+#define cs 10
+#define dc 9
+#define rst 8
+
+DHT d1(DHTPIN, DHTTYPE);
+TFT TFTScreen = TFT(cs, dc, rst);
+
+void setup() {
+  Serial.begin(9600);
+  d1.begin();
+
+  TFTScreen.begin();
+  TFTScreen.background(0, 0, 0);
+  TFTScreen.setTextSize(2);
+}
+
+void loop() {
+  float t = d1.readTemperature();
+  float h = d1.readHumidity();
+
+  TFTScreen.stroke(0, 0, 255);
+  TFTScreen.text("Temperature:", 5, 20);
+  TFTScreen.print(t);
+
+  TFTScreen.text("Humidity:", 5, 60);
+  TFTScreen.print(h);
+
+  delay(1000);
+}`,
+        explanations: [
+          "DHT11 data is connected to digital pin 2; TFT uses CS 10, DC 9 and RESET 8 as shown in the source.",
+          "The DHT library reads temperature and humidity.",
+          "The TFT library initializes the display and sets its background and text size.",
+          "The source screenshot does not clearly show all text positioning/clearing calls; the code here is a readable basic rendering example."
+        ],
+        viva: [
+          { q: "What does the DHT11 measure?", a: "Temperature and relative humidity." },
+          { q: "What is the purpose of TFTScreen.begin()?", a: "Initializes the TFT display." },
+          { q: "Why might old text remain on screen?", a: "The display needs its text area cleared or redrawn before updating." }
+        ]
+      },
+      {
+        id: 14,
+        title: "Control the operation of an LED using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To blink an LED using a Raspberry Pi GPIO pin.",
+        pins: "LED → BCM GPIO 14 (via resistor) & GND",
+        libraries: "RPi.GPIO, time",
+        baud: "N/A (Python)",
+        keyLogic: "GPIO.BCM mode, output HIGH/LOW, KeyboardInterrupt cleanup",
+        code: `import RPi.GPIO as GPIO
+import time
+
+led_pin = 14
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led_pin, GPIO.OUT)
+GPIO.setwarnings(False)
+
+try:
+    while True:
+        GPIO.output(led_pin, GPIO.HIGH)
+        print("LED is ON")
+        time.sleep(1)
+
+        GPIO.output(led_pin, GPIO.LOW)
+        print("LED is OFF")
+        time.sleep(1)
+
+except KeyboardInterrupt:
+    GPIO.cleanup()`,
+        explanations: [
+          "The LED is connected to BCM GPIO 14 through a suitable resistor and GND.",
+          "GPIO.setmode(GPIO.BCM) selects Broadcom GPIO numbering.",
+          "GPIO.output() sets the pin HIGH or LOW; time.sleep(1) waits one second.",
+          "GPIO.cleanup() resets GPIO settings when the program is interrupted."
+        ],
+        viva: [
+          { q: "What is GPIO?", a: "General Purpose Input/Output." },
+          { q: "What does BCM mean?", a: "Broadcom GPIO numbering scheme." },
+          { q: "What is KeyboardInterrupt?", a: "The exception raised when the user interrupts the program, commonly with Ctrl+C." }
+        ]
+      },
+      {
+        id: 15,
+        title: "Control an LED with a switch using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To control an LED using the input state of a switch.",
+        pins: "LED → BCM GPIO 14, Switch → BCM GPIO 15",
+        libraries: "RPi.GPIO",
+        baud: "N/A (Python)",
+        keyLogic: "if GPIO.input(sw_pin): LED ON else OFF",
+        code: `import RPi.GPIO as GPIO
+
+led_pin = 14
+sw_pin = 15
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(led_pin, GPIO.OUT)
+GPIO.setup(sw_pin, GPIO.IN)
+GPIO.setwarnings(False)
+
+try:
+    while True:
+        if GPIO.input(sw_pin):
+            GPIO.output(led_pin, GPIO.HIGH)
+            print("LED is ON")
+        else:
+            GPIO.output(led_pin, GPIO.LOW)
+            print("LED is OFF")
+
+except KeyboardInterrupt:
+    GPIO.cleanup()`,
+        explanations: [
+          "LED is connected to BCM GPIO 14 and switch input to BCM GPIO 15.",
+          "GPIO.setup() configures the LED pin as output and switch pin as input.",
+          "GPIO.input() reads the switch state; the if/else condition controls the LED.",
+          "A pull-up or pull-down resistor may be required for a stable switch input."
+        ],
+        viva: [
+          { q: "Which function reads a GPIO input?", a: "GPIO.input()." },
+          { q: "Why is GPIO.cleanup() used?", a: "To release/reset GPIO resources." }
+        ]
+      },
+      {
+        id: 16,
+        title: "Control an IR sensor using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To detect an object using an IR sensor and activate a buzzer.",
+        pins: "IR Sensor → BCM GPIO 14, Buzzer → BCM GPIO 15",
+        libraries: "RPi.GPIO",
+        baud: "N/A (Python)",
+        keyLogic: "v == GPIO.LOW → Object detected, Buzzer HIGH",
+        code: `import RPi.GPIO as GPIO
+
+ir_sensor = 14
+buzzer_sensor = 15
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(ir_sensor, GPIO.IN)
+GPIO.setup(buzzer_sensor, GPIO.OUT)
+GPIO.setwarnings(False)
+
+try:
+    while True:
+        v = GPIO.input(ir_sensor)
+
+        if v == GPIO.LOW:
+            GPIO.output(buzzer_sensor, GPIO.HIGH)
+            print(v)
+            print("Object is detected")
+        else:
+            GPIO.output(buzzer_sensor, GPIO.LOW)
+            print("Object is not detected")
+
+except KeyboardInterrupt:
+    GPIO.cleanup()`,
+        explanations: [
+          "IR sensor output is connected to BCM GPIO 14 and buzzer control to BCM GPIO 15.",
+          "The program reads the sensor output into v.",
+          "In the supplied program, LOW means an object is detected and activates the buzzer.",
+          "Sensor output polarity depends on the module; verify it during testing."
+        ],
+        viva: [
+          { q: "What is an IR sensor?", a: "A sensor that uses infrared light to detect nearby objects." },
+          { q: "What does GPIO.LOW represent?", a: "Logic low, typically 0 volts." }
+        ]
+      },
+      {
+        id: 17,
+        title: "Control an LDR sensor using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To control an LED based on the light sensor input.",
+        pins: "LDR Module → BCM GPIO 14, LED → BCM GPIO 15",
+        libraries: "RPi.GPIO",
+        baud: "N/A (Python)",
+        keyLogic: "HIGH (light) → LED OFF, LOW (dark) → LED ON",
+        code: `import RPi.GPIO as GPIO
+
+ldr_sensor = 14
+led = 15
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(ldr_sensor, GPIO.IN)
+GPIO.setup(led, GPIO.OUT)
+GPIO.setwarnings(False)
+
+try:
+    while True:
+        if GPIO.input(ldr_sensor):
+            GPIO.output(led, GPIO.LOW)
+            print("LED is OFF")
+        else:
+            GPIO.output(led, GPIO.HIGH)
+            print("LED is ON")
+
+except KeyboardInterrupt:
+    GPIO.cleanup()`,
+        explanations: [
+          "LDR sensor module output is connected to BCM GPIO 14 and LED to BCM GPIO 15.",
+          "The program reads the digital output of the LDR module.",
+          "In this source, HIGH turns the LED OFF and LOW turns it ON.",
+          "A bare LDR is an analog component; Raspberry Pi needs a comparator/module or an external ADC to read light level."
+        ],
+        viva: [
+          { q: "What is LDR?", a: "Light Dependent Resistor." },
+          { q: "How does LDR resistance change?", a: "It generally decreases as light intensity increases." },
+          { q: "Can Raspberry Pi directly read analog voltage?", a: "No, it needs an ADC for analog input." }
+        ]
+      },
+      {
+        id: 18,
+        title: "Ultrasonic sensor distance measurement using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To measure distance using an ultrasonic sensor.",
+        pins: "TRIG → BCM GPIO 24, ECHO → BCM GPIO 23 (3.3V divider)",
+        libraries: "RPi.GPIO, time",
+        baud: "N/A (Python)",
+        keyLogic: "10µs TRIG pulse; distance = pulse_duration * 17150 cm",
+        code: `import RPi.GPIO as GPIO
+import time
+
+trig = 24
+echo = 23
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(trig, GPIO.OUT)
+GPIO.setup(echo, GPIO.IN)
+GPIO.setwarnings(False)
+
+try:
+    while True:
+        GPIO.output(trig, False)
+        time.sleep(0.5)
+
+        GPIO.output(trig, True)
+        time.sleep(0.00001)
+        GPIO.output(trig, False)
+
+        while GPIO.input(echo) == 0:
+            pulse_start = time.time()
+
+        while GPIO.input(echo) == 1:
+            pulse_end = time.time()
+
+        pulse_duration = pulse_end - pulse_start
+        distance = pulse_duration * 17150
+
+        print("Distance is", distance, "cm")
+        time.sleep(1)
+
+except KeyboardInterrupt:
+    GPIO.cleanup()`,
+        explanations: [
+          "TRIG is connected to BCM GPIO 24 and ECHO to BCM GPIO 23.",
+          "The program sends a short trigger pulse and measures how long the echo signal stays HIGH.",
+          "Distance is calculated from pulse duration using the speed of sound; the factor 17150 converts to centimetres for the round trip.",
+          "Use a voltage divider/level shifter on the ECHO line because many ultrasonic modules output 5V and Raspberry Pi GPIO is 3.3V tolerant."
+        ],
+        viva: [
+          { q: "What is the use of TRIG?", a: "Sends the ultrasonic trigger pulse." },
+          { q: "What is the use of ECHO?", a: "Indicates the returning ultrasonic pulse." },
+          { q: "Why multiply by 17150?", a: "It converts round-trip pulse time to one-way distance in centimetres." }
+        ]
+      },
+      {
+        id: 19,
+        title: "Interface DHT11 sensor using Raspberry Pi",
+        platform: "Raspberry Pi",
+        lang: "python",
+        aim: "To read temperature and humidity using a DHT11 sensor connected to Raspberry Pi.",
+        pins: "DHT11 Data → board.D4 (GPIO 4)",
+        libraries: "adafruit_dht, board, time",
+        baud: "N/A (Python)",
+        keyLogic: "adafruit_dht.DHT11(board.D4), catch RuntimeError",
+        code: `import adafruit_dht
+import board
+import time
+
+dht = adafruit_dht.DHT11(board.D4, use_pulseio=False)
+
+while True:
+    try:
+        print("Temperature:", dht.temperature, "°C")
+        print("Humidity:", dht.humidity, "%")
+    except RuntimeError as error:
+        print(error)
+
+    time.sleep(2)`,
+        explanations: [
+          "DHT11 data pin is connected to Raspberry Pi board pin D4 (GPIO 4).",
+          "adafruit_dht provides the DHT sensor interface and board identifies the GPIO pin.",
+          "temperature returns degrees Celsius and humidity returns percentage.",
+          "RuntimeError can occur during a read; the loop retries after a delay."
+        ],
+        viva: [
+          { q: "Which library is used?", a: "adafruit_dht." },
+          { q: "What is board.D4?", a: "The board pin alias for GPIO 4." },
+          { q: "What does humidity measure?", a: "Relative humidity, expressed as a percentage." }
+        ]
+      },
+      {
+        id: 20,
+        title: "Gas detection using gas sensor with Arduino UNO",
+        platform: "Arduino UNO",
+        lang: "cpp",
+        aim: "To detect gas using an analog gas sensor and activate a buzzer when the reading exceeds a threshold.",
+        pins: "Gas Sensor AO → A0, Buzzer → Digital Pin 3",
+        libraries: "Built-in Arduino",
+        baud: "9600",
+        keyLogic: "analogRead(A0) > 150 triggers buzzer HIGH",
+        code: `#define buzzer 3
+#define gas_sensor A0
+
+int sensor_value = 0;
+int gas_thresh = 150;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(gas_sensor, INPUT);
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  sensor_value = analogRead(gas_sensor);
+  Serial.println(sensor_value);
+
+  if (sensor_value > gas_thresh) {
+    Serial.println("Gas detected");
+    digitalWrite(buzzer, HIGH);
+  } else {
+    Serial.println("Gas is not detected");
+    digitalWrite(buzzer, LOW);
+  }
+}`,
+        explanations: [
+          "Gas sensor analog output is connected to A0 and buzzer to digital pin 3.",
+          "analogRead() obtains the sensor value; the program compares it with threshold 150.",
+          "If the reading is greater than 150, the buzzer turns ON; otherwise it remains OFF.",
+          "The threshold is an example value and should be calibrated for the particular sensor and environment."
+        ],
+        viva: [
+          { q: "What is a threshold?", a: "A set value used to decide when an action should occur." },
+          { q: "Why use analogRead()?", a: "To read the varying sensor voltage." },
+          { q: "What does A0 represent?", a: "Analog input channel 0." }
+        ]
+      },
+      {
+        id: 21,
+        title: "Develop a web-based application to control LED using Blynk Cloud",
+        platform: "ESP32",
+        lang: "cpp",
+        aim: "To control an LED connected to ESP32 using the Blynk cloud application.",
+        pins: "LED → ESP32 GPIO 23, Virtual Pin V0",
+        libraries: "WiFi.h, WiFiClient.h, BlynkSimpleEsp32.h",
+        baud: "115200",
+        keyLogic: "BLYNK_WRITE(V0) reads param.asInt(); Blynk.run() in loop",
+        code: `#define BLYNK_TEMPLATE_ID "YOUR_TEMPLATE_ID"
+#define BLYNK_TEMPLATE_NAME "New Template"
+#define BLYNK_AUTH_TOKEN "YOUR_AUTH_TOKEN"
+
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <BlynkSimpleEsp32.h>
+
+char auth[] = BLYNK_AUTH_TOKEN;
+char ssid[] = "YOUR_WIFI_NAME";
+char pass[] = "YOUR_WIFI_PASSWORD";
+
+int ledpin = 23;
+
+BLYNK_WRITE(V0) {
+  int value = param.asInt();
+  digitalWrite(ledpin, value);
+}
+
+void setup() {
+  pinMode(ledpin, OUTPUT);
+  Serial.begin(115200);
+  Blynk.begin(auth, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+}`,
+        explanations: [
+          "ESP32 connects to Wi-Fi using the SSID and password and authenticates with Blynk using the template details and auth token.",
+          "An app button or switch is configured on virtual pin V0.",
+          "BLYNK_WRITE(V0) runs when the virtual pin value changes; param.asInt() reads the value.",
+          "The LED is connected to ESP32 GPIO 23. Replace all placeholder credentials with the actual Blynk and Wi-Fi details."
+        ],
+        viva: [
+          { q: "What is Blynk?", a: "An IoT platform for connecting and controlling devices through apps/cloud." },
+          { q: "What is a virtual pin?", a: "A software channel used to exchange values between Blynk and the device." },
+          { q: "What does Blynk.run() do?", a: "Handles Blynk communication and incoming events." }
+        ]
+      },
+      {
+        id: 22,
+        title: "Weather forecasting using Python",
+        platform: "Python",
+        lang: "python",
+        aim: "To retrieve and display weather information for a city from a CSV dataset.",
+        pins: "CSV Dataset (file_path.csv)",
+        libraries: "pandas",
+        baud: "N/A (Python)",
+        keyLogic: "read_csv(), set_index('location'), data.loc[name], KeyError",
+        code: `import pandas as pd
+
+data = pd.read_csv("file_path.csv")
+data = data.set_index("location")
+
+try:
+    name = input("Enter city name: ")
+    city = data.loc[name]
+
+    print("Temperature:", city["temperature"])
+    print("Humidity:", city["humidity"])
+    print("Precipitation:", city["precipitation"])
+    print("Wind speed:", city["wind-speed"])
+
+except KeyError:
+    print("City not found")`,
+        explanations: [
+          "pandas is used to read and process tabular data from a CSV file.",
+          "read_csv() loads the dataset and set_index('location') makes city names the lookup index.",
+          "data.loc[name] selects the row for the entered city.",
+          "The program displays temperature, humidity, precipitation and wind speed; KeyError is handled when a city is missing.",
+          "Replace file_path.csv with the actual CSV filename/path and ensure the column names match."
+        ],
+        viva: [
+          { q: "What is pandas?", a: "A Python library for data analysis and manipulation." },
+          { q: "What is a CSV file?", a: "Comma-Separated Values text file." },
+          { q: "What does loc[] do?", a: "Selects rows using index labels." }
         ]
       }
     ];
 
-    // App State
+    // Flatten all 62 viva questions for Flashcards view
+    const ALL_FLASHCARDS = PROGRAMS.flatMap(p =>
+      p.viva.map((v, idx) => ({
+        uid: `${p.id}-${idx}`,
+        programId: p.id,
+        programTitle: p.title,
+        platform: p.platform,
+        q: v.q,
+        a: v.a
+      }))
+    );
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'iot_lab_external_mastered_v1';
+    const THEME_KEY = 'iot_lab_external_theme_v1';
+
     const state = {
-      selectedProgramId: PROGRAMS[0].id,
-      selectedFileIdx: 0,
-      filter: 'all',
-      search: '',
-      viewMode: 'source' // 'source' | 'terminal'
+      view: 'programs', // 'programs' | 'flashcards' | 'cheatsheet'
+      selectedId: 1,
+      platformFilter: 'all',
+      searchQuery: '',
+      unrevisedOnly: false,
+      hideVivaAnswers: false,
+      mastered: new Set(),
+      // Flashcards state
+      fcPlatform: 'all',
+      fcDeck: [...ALL_FLASHCARDS],
+      fcIndex: 0,
+      fcRevealed: false,
+      fcConfident: new Set(),
+      fcListMode: false
     };
 
-    // DOM refs
-    const programListEl = document.getElementById('programList');
-    const mainContentEl = document.getElementById('mainContent');
-    const searchInputEl = document.getElementById('searchInput');
-    const filterPillsEl = document.getElementById('filterPills');
-    const sidebarEl = document.getElementById('sidebar');
-    const sidebarBackdropEl = document.getElementById('sidebarBackdrop');
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const checklistBtn = document.getElementById('checklistBtn');
-    const checklistModal = document.getElementById('checklistModal');
-    const closeChecklistBtn = document.getElementById('closeChecklistBtn');
-    const copyAllScriptBtn = document.getElementById('copyAllScriptBtn');
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const toastEl = document.getElementById('toast');
-    const toastMsgEl = document.getElementById('toastMessage');
+    // Load persisted state safely
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach(id => state.mastered.add(Number(id)));
+    } catch (e) { /* ignore storage errors */ }
 
-    let toastTimer = null;
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) { /* ignore */ }
 
-    function showToast(msg) {
-      toastMsgEl.textContent = msg;
-      toastEl.classList.remove('opacity-0', 'translate-y-2');
-      toastEl.classList.add('opacity-100', 'translate-y-0');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('opacity-100', 'translate-y-0');
-        toastEl.classList.add('opacity-0', 'translate-y-2');
-      }, 2200);
-    }
-
-    function copyText(text, label) {
-      const done = () => showToast(label || 'Copied to clipboard!');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, onSuccess) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
+    function saveMastered() {
       try {
-        document.execCommand('copy');
-        if (onSuccess) onSuccess();
-      } catch (err) {
-        showToast('Copy failed — please select manually');
-      }
-      document.body.removeChild(ta);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered]));
+      } catch (e) { /* ignore */ }
     }
 
-    function makeCatCommand(file) {
-      return `cat << 'EOF' > ${file.filename}\n${file.code}\nEOF`;
-    }
-
-    function makeOneShotCommand(file) {
-      return `cat << 'EOF' > ${file.filename}\n${file.code}\nEOF\n${file.compile} && ${file.run}`;
-    }
-
+    // ==================== HELPERS ====================
     function escapeHtml(str) {
       return str
         .replace(/&/g, '&amp;')
@@ -1234,402 +1442,634 @@ public class Main {
         .replace(/>/g, '&gt;');
     }
 
-    // Lightweight, safe syntax highlighter for C and Java
-    function highlightLine(line, lang) {
-      if (lang === 'bash') {
-        if (line.startsWith("cat << 'EOF'") || line === 'EOF') {
-          return `<span class="tok-pre">${escapeHtml(line)}</span>`;
-        }
-        return escapeHtml(line);
+    function highlightCode(code, lang) {
+      let html = escapeHtml(code);
+      // Extract strings first to prevent keyword highlighting inside strings
+      const strings = [];
+      html = html.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, (m) => {
+        const idx = strings.length;
+        strings.push(`<span class="tok-str">${m}</span>`);
+        return `@@STR_${idx}@@`;
+      });
+
+      if (lang === 'cpp') {
+        html = html.replace(/(#(?:define|include))/g, '<span class="tok-pp">$1</span>');
+        html = html.replace(/\b(void|int|float|char|const|if|else|return|while|for)\b/g, '<span class="tok-kw">$1</span>');
+        html = html.replace(/\b(HIGH|LOW|INPUT|OUTPUT|DHT11|DHTPIN|DHTTYPE|A0|V0)\b/g, '<span class="tok-const">$1</span>');
+        html = html.replace(/\b(setup|loop|pinMode|digitalWrite|digitalRead|analogRead|delay|begin|println|print|write|read|available|isnan|readHumidity|readTemperature|background|setTextSize|stroke|text|random|run|asInt|BLYNK_WRITE)\b/g, '<span class="tok-fn">$1</span>');
+      } else {
+        html = html.replace(/\b(import|as|try|except|while|if|else|True|False)\b/g, '<span class="tok-kw">$1</span>');
+        html = html.replace(/\b(GPIO|BCM|OUT|IN|HIGH|LOW|KeyboardInterrupt|RuntimeError|KeyError)\b/g, '<span class="tok-const">$1</span>');
+        html = html.replace(/\b(setmode|setup|setwarnings|output|input|cleanup|sleep|time|print|read_csv|set_index|DHT11)\b/g, '<span class="tok-fn">$1</span>');
       }
 
-      const keywords = lang === 'java'
-        ? new Set(['import', 'public', 'class', 'static', 'void', 'try', 'catch', 'new', 'for', 'if', 'else', 'while', 'return', 'null', 'throws'])
-        : new Set(['int', 'char', 'double', 'long', 'void', 'return', 'if', 'else', 'for', 'while', 'do', 'struct', 'sizeof', 'unsigned', 'continue', 'break']);
+      html = html.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+      html = html.replace(/@@STR_(\d+)@@/g, (_, idx) => strings[Number(idx)]);
+      return html;
+    }
 
-      const types = lang === 'java'
-        ? new Set(['String', 'Scanner', 'MessageDigest', 'BigInteger', 'Exception', 'NoSuchAlgorithmException', 'System', 'byte'])
-        : new Set(['socklen_t', 'ssize_t', 'sockaddr_in', 'sockaddr', 'FILE', 'NULL', 'AF_INET', 'SOCK_STREAM', 'SOCK_DGRAM', 'INADDR_ANY', 'SOL_SOCKET', 'SO_REUSEADDR']);
+    function getPlatformBadgeClasses(platform) {
+      switch (platform) {
+        case 'Arduino UNO':
+          return 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800/80';
+        case 'ESP32':
+          return 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/80';
+        case 'Raspberry Pi':
+          return 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/80';
+        default:
+          return 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/80';
+      }
+    }
 
-      // Tokenize strings, comments, preprocessor, numbers, identifiers
-      const regex = /(\/\/.*$|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|^\s*#\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
-      let out = '';
-      let lastIdx = 0;
-      let match;
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
 
-      while ((match = regex.exec(line)) !== null) {
-        if (match.index > lastIdx) {
-          out += escapeHtml(line.slice(lastIdx, match.index));
-        }
-        const tok = match[0];
-        if (tok.startsWith('//') || tok.startsWith('/*')) {
-          out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
-        } else if (tok.startsWith('"') || tok.startsWith("'")) {
-          out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
-        } else if (tok.trim().startsWith('#')) {
-          out += `<span class="tok-pre">${escapeHtml(tok)}</span>`;
-        } else if (/^\d/.test(tok)) {
-          out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
-        } else if (keywords.has(tok)) {
-          out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
-        } else if (types.has(tok)) {
-          out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Program code copied!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Program code copied!');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== RENDER: PROGRESS & TABS ====================
+    function renderProgress() {
+      const done = state.mastered.size;
+      const total = PROGRAMS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${done}/${total}`;
+      const mobileBadge = document.getElementById('mobile-progress-badge');
+      if (mobileBadge) mobileBadge.textContent = `${done}/${total} Done`;
+    }
+
+    function renderViewTabs() {
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        if (active) {
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-slate-200');
         } else {
-          out += escapeHtml(tok);
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-slate-200');
         }
-        lastIdx = regex.lastIndex;
-      }
-      if (lastIdx < line.length) {
-        out += escapeHtml(line.slice(lastIdx));
-      }
-      return out || '&nbsp;';
+      });
+
+      document.getElementById('view-programs').classList.toggle('hidden', state.view !== 'programs');
+      document.getElementById('view-flashcards').classList.toggle('hidden', state.view !== 'flashcards');
+      document.getElementById('view-cheatsheet').classList.toggle('hidden', state.view !== 'cheatsheet');
     }
 
-    function renderCodeBlock(text, lang) {
-      const lines = text.split('\n');
-      return `<table class="code-table font-mono"><tbody>` +
-        lines.map((ln, idx) =>
-          `<tr><td class="line-num">${idx + 1}</td><td class="line-code">${highlightLine(ln, lang)}</td></tr>`
-        ).join('') +
-        `</tbody></table>`;
-    }
-
+    // ==================== RENDER: PROGRAMS VIEW ====================
     function getFilteredPrograms() {
-      const q = state.search.trim().toLowerCase();
+      const q = state.searchQuery.trim().toLowerCase();
       return PROGRAMS.filter(p => {
-        if (state.filter !== 'all' && p.category !== state.filter) return false;
+        if (state.platformFilter !== 'all' && p.platform !== state.platformFilter) return false;
+        if (state.unrevisedOnly && state.mastered.has(p.id)) return false;
         if (!q) return true;
-        const hay = [
-          p.num, p.title, p.categoryLabel, p.lang, p.partA || '',
-          ...p.files.map(f => f.filename)
+        const haystack = [
+          `program ${p.id}`,
+          p.title,
+          p.platform,
+          p.aim,
+          p.pins,
+          p.libraries,
+          p.code,
+          ...p.explanations,
+          ...p.viva.map(v => `${v.q} ${v.a}`)
         ].join(' ').toLowerCase();
-        return hay.includes(q);
+        return haystack.includes(q);
       });
     }
 
-    function renderSidebar() {
-      const list = getFilteredPrograms();
-      if (list.length === 0) {
-        programListEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 dark:text-slate-400">No matching programs found.</div>`;
+    function renderPlatformPills() {
+      document.querySelectorAll('.platform-pill').forEach(pill => {
+        const active = pill.dataset.platform === state.platformFilter;
+        if (active) {
+          pill.className = 'platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-indigo-600 text-white shadow-xs';
+        } else {
+          pill.className = 'platform-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+      });
+
+      const unrevBtn = document.getElementById('unrevised-toggle');
+      if (state.unrevisedOnly) {
+        unrevBtn.className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-colors flex items-center gap-1.5';
+      } else {
+        unrevBtn.className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5';
+      }
+    }
+
+    function renderProgramList() {
+      const filtered = getFilteredPrograms();
+      const listEl = document.getElementById('program-list');
+      document.getElementById('sidebar-count').textContent = `Showing ${filtered.length} of ${PROGRAMS.length}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No matching programs</p>
+            <p class="text-xs text-slate-400">Try clearing your search or platform filter.</p>
+          </div>`;
         return;
       }
 
-      programListEl.innerHTML = list.map(p => {
-        const active = p.id === state.selectedProgramId;
-        const badgeClass = p.category === 'cn'
-          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
-          : 'bg-violet-500/15 text-violet-700 dark:text-violet-300';
+      if (!filtered.some(p => p.id === state.selectedId)) {
+        state.selectedId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const isSelected = p.id === state.selectedId;
+        const isMastered = state.mastered.has(p.id);
         return `
-          <button type="button" data-prog-id="${p.id}" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 border ${
-            active
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/50 shadow-sm'
-              : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70'
+          <button type="button" data-program-id="${p.id}" class="program-item w-full text-left px-4 py-3 flex items-start gap-3 transition-colors ${
+            isSelected
+              ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-l-4 border-l-indigo-600'
+              : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border-l-4 border-l-transparent'
           }">
-            <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0 mt-0.5 ${
-              active ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-            }">${p.num}</span>
+            <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+              isMastered
+                ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300'
+                : isSelected
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+            }">
+              ${isMastered ? '✓' : p.id}
+            </span>
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-semibold truncate ${active ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-800 dark:text-slate-200'}">${escapeHtml(p.title)}</div>
-              <div class="mt-1 flex items-center gap-1.5 flex-wrap">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${badgeClass}">${p.categoryLabel}</span>
-                <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">${p.files.map(f => f.filename).join(', ')}</span>
+              <p class="text-xs sm:text-sm font-semibold leading-snug ${isSelected ? 'text-indigo-900 dark:text-indigo-200' : 'text-slate-800 dark:text-slate-200'} truncate">${escapeHtml(p.title)}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded border ${getPlatformBadgeClasses(p.platform)}">${p.platform}</span>
+                <span class="text-[11px] text-slate-400 dark:text-slate-500 truncate">${p.viva.length} Viva Qs</span>
               </div>
             </div>
-          </button>
-        `;
+          </button>`;
       }).join('');
     }
 
-    function renderMain() {
-      const prog = PROGRAMS.find(p => p.id === state.selectedProgramId) || PROGRAMS[0];
-      if (state.selectedFileIdx >= prog.files.length) state.selectedFileIdx = 0;
-      const file = prog.files[state.selectedFileIdx];
-      const isTerminalPreview = state.viewMode === 'terminal';
-      const displayedCode = isTerminalPreview ? makeCatCommand(file) : file.code;
-      const displayedLang = isTerminalPreview ? 'bash' : file.lang;
+    function renderProgramDetail() {
+      const p = PROGRAMS.find(item => item.id === state.selectedId) || PROGRAMS[0];
+      const isMastered = state.mastered.has(p.id);
+      const detailEl = document.getElementById('program-detail');
 
-      const fileTabsHtml = prog.files.length > 1 ? `
-        <div class="flex items-center gap-2 flex-wrap">
-          ${prog.files.map((f, idx) => `
-            <button type="button" data-file-idx="${idx}" class="file-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${
-              idx === state.selectedFileIdx
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }">${escapeHtml(f.label)}</button>
-          `).join('')}
-        </div>
-      ` : '';
+      const prevProg = PROGRAMS.find(item => item.id === p.id - 1);
+      const nextProg = PROGRAMS.find(item => item.id === p.id + 1);
 
-      const terminalNoteHtml = file.terminalNote ? `
-        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-200">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>${escapeHtml(file.terminalNote)}</span>
-        </div>
-      ` : '';
-
-      mainContentEl.innerHTML = `
-        <!-- Program Header Card -->
-        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3">
-          <div class="flex items-start justify-between gap-3 flex-wrap">
-            <div class="space-y-1">
+      detailEl.innerHTML = `
+        <!-- Header -->
+        <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-emerald-600 text-white">Program ${prog.num}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${prog.category === 'cn' ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'bg-violet-500/15 text-violet-700 dark:text-violet-300'}">${prog.categoryLabel}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${prog.lang}</span>
-                ${prog.partA ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300">Part A: ${prog.partA}</span>` : ''}
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900">Program ${p.id}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${getPlatformBadgeClasses(p.platform)}">${p.platform}</span>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.lang === 'cpp' ? 'Arduino / C++' : 'Python 3'}</span>
               </div>
-              <h2 class="text-lg sm:text-xl font-bold tracking-tight">${escapeHtml(prog.title)}</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">${escapeHtml(p.title)}</h2>
             </div>
 
-            <div class="flex items-center gap-1.5">
-              <button id="prevProgBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">&larr; Prev</button>
-              <button id="nextProgBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Next &rarr;</button>
-            </div>
+            <button type="button" id="detail-master-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 ${
+              isMastered
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
+                : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }">
+              <i data-lucide="${isMastered ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+              <span>${isMastered ? 'Mastered' : 'Mark as Mastered'}</span>
+            </button>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-3 pt-1 text-xs">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">Aim: </span>
-              <span class="text-slate-600 dark:text-slate-400">${escapeHtml(prog.aim)}</span>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">Logic: </span>
-              <span class="text-slate-600 dark:text-slate-400">${escapeHtml(prog.logic)}</span>
-            </div>
-          </div>
-        </section>
+          <p class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 rounded-xl px-4 py-3">
+            <span class="font-bold text-slate-900 dark:text-white">Aim:</span> ${escapeHtml(p.aim)}
+          </p>
 
-        ${fileTabsHtml}
-        ${terminalNoteHtml}
-
-        <!-- Terminal Copy Action Bar + Code Viewer -->
-        <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3 flex-wrap">
-            <div class="flex items-center gap-2.5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
-              <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(file.filename)}</span>
-              <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-950 ml-1">
-                <button type="button" data-view="source" class="view-mode-btn px-2 py-0.5 rounded-md text-[11px] font-medium transition ${!isTerminalPreview ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">Source</button>
-                <button type="button" data-view="terminal" class="view-mode-btn px-2 py-0.5 rounded-md text-[11px] font-medium transition ${isTerminalPreview ? 'bg-slate-900 text-white dark:bg-slate-700' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}">cat &gt; file</button>
-              </div>
+          <!-- Quick Hardware Metadata Chips -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-700/60">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Pins / Wiring</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(p.pins)}</span>
             </div>
-
-            <div class="flex items-center gap-2 flex-wrap">
-              <button id="copyCatBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                Copy Terminal Paste (cat &gt; ${escapeHtml(file.filename)})
-              </button>
-              <button id="copyOneShotBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                Write + Compile + Run
-              </button>
-              <button id="copyRawBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                Raw Code
-              </button>
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-700/60">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Libraries</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(p.libraries)}</span>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-700/60">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-0.5">Baud Rate</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(p.baud)}</span>
             </div>
           </div>
+        </div>
 
-          <div class="overflow-x-auto bg-slate-50/60 dark:bg-[#0b1120] py-3">
-            ${renderCodeBlock(displayedCode, displayedLang)}
-          </div>
-        </section>
-
-        <!-- Compile, Run & Sample Output -->
-        <section class="grid lg:grid-cols-2 gap-4">
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-sm">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Compile &amp; Run Commands</h3>
-
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>1. Compile</span>
-                <button id="copyCompileBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
-              </div>
-              <pre class="font-mono text-xs bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.compile)}</code></pre>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>2. Execute</span>
-                <button id="copyRunBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
-              </div>
-              <pre class="font-mono text-xs bg-slate-900 text-sky-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.run)}</code></pre>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>Compile &amp; Run Together</span>
-                <button id="copyBothCmdBtn" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
-              </div>
-              <pre class="font-mono text-xs bg-slate-900 text-amber-300 p-3 rounded-xl overflow-x-auto"><code>${escapeHtml(file.compile + ' && ' + file.run)}</code></pre>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2.5 shadow-sm flex flex-col">
+        <!-- Body -->
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Code Block -->
+          <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sample Input / Output</h3>
-              <button id="copySampleBtn" type="button" class="text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Copy</button>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="terminal" class="w-4 h-4 text-indigo-500"></i>
+                <span>Program Code</span>
+              </h3>
+              <button type="button" id="copy-code-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Code</span>
+              </button>
             </div>
-            <pre class="flex-1 font-mono text-xs bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 p-3.5 rounded-xl overflow-x-auto border border-slate-200 dark:border-slate-800 leading-relaxed whitespace-pre">${escapeHtml(file.sample)}</pre>
+            <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden shadow-inner">
+              <pre class="p-4 sm:p-5 text-xs sm:text-[13px] leading-relaxed text-slate-100 overflow-x-auto"><code>${highlightCode(p.code, p.lang)}</code></pre>
+            </div>
           </div>
-        </section>
+
+          ${p.sourceNote ? `
+          <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-3.5 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+            <div><span class="font-bold">Source Note:</span> ${escapeHtml(p.sourceNote)}</div>
+          </div>` : ''}
+
+          <!-- Simple Explanation for Viva -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-4 h-4 text-teal-500"></i>
+              <span>Simple Explanation for Viva</span>
+            </h3>
+            <ul class="space-y-2">
+              ${p.explanations.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-2"></span>
+                  <span>${escapeHtml(item)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Important Viva Questions -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="help-circle" class="w-4 h-4 text-indigo-500"></i>
+                <span>Important Viva Questions (${p.viva.length})</span>
+              </h3>
+              <button type="button" id="toggle-viva-answers" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                <i data-lucide="${state.hideVivaAnswers ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i>
+                <span>${state.hideVivaAnswers ? 'Show All Answers' : 'Self-Test (Hide Answers)'}</span>
+              </button>
+            </div>
+            <div class="space-y-2.5">
+              ${p.viva.map((v, idx) => `
+                <div class="viva-qa-card rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3.5 space-y-1.5">
+                  <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Q${idx + 1}. ${escapeHtml(v.q)}</p>
+                  <p class="viva-answer-text text-sm text-slate-600 dark:text-slate-300 ${state.hideVivaAnswers ? 'blur-xs select-none cursor-pointer hover:blur-none transition-all' : ''}" title="${state.hideVivaAnswers ? 'Hover or click to peek' : ''}">
+                    <span class="font-semibold text-emerald-600 dark:text-emerald-400">Ans:</span> ${escapeHtml(v.a)}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Footer -->
+        <div class="px-5 sm:px-6 py-4 bg-slate-50/80 dark:bg-slate-950/40 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          ${prevProg ? `
+            <button type="button" data-jump-id="${prevProg.id}" class="jump-prog-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 max-w-[46%]">
+              <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate">P${prevProg.id}: ${escapeHtml(prevProg.title)}</span>
+            </button>` : '<div></div>'}
+          ${nextProg ? `
+            <button type="button" data-jump-id="${nextProg.id}" class="jump-prog-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 max-w-[46%]">
+              <span class="truncate">P${nextProg.id}: ${escapeHtml(nextProg.title)}</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+            </button>` : '<div></div>'}
+        </div>
       `;
 
-      // Bind dynamic buttons
-      document.querySelectorAll('.file-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedFileIdx = Number(btn.dataset.fileIdx);
-          renderMain();
+      // Attach listeners for dynamic detail controls
+      document.getElementById('copy-code-btn').addEventListener('click', () => copyText(p.code));
+      document.getElementById('detail-master-btn').addEventListener('click', () => {
+        if (state.mastered.has(p.id)) {
+          state.mastered.delete(p.id);
+          showToast(`Program ${p.id} unmarked`);
+        } else {
+          state.mastered.add(p.id);
+          showToast(`Program ${p.id} marked as mastered!`);
+        }
+        saveMastered();
+        renderProgress();
+        renderProgramList();
+        renderProgramDetail();
+        renderCheatSheet();
+      });
+
+      document.getElementById('toggle-viva-answers').addEventListener('click', () => {
+        state.hideVivaAnswers = !state.hideVivaAnswers;
+        renderProgramDetail();
+      });
+
+      detailEl.querySelectorAll('.viva-answer-text').forEach(el => {
+        el.addEventListener('click', () => {
+          el.classList.remove('blur-xs', 'select-none');
         });
       });
 
-      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+      detailEl.querySelectorAll('.jump-prog-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.viewMode = btn.dataset.view;
-          renderMain();
+          state.selectedId = Number(btn.dataset.jumpId);
+          renderProgramList();
+          renderProgramDetail();
+          detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
-      document.getElementById('copyCatBtn').addEventListener('click', () => {
-        copyText(makeCatCommand(file), `Copied terminal command for ${file.filename}`);
-      });
-
-      document.getElementById('copyOneShotBtn').addEventListener('click', () => {
-        copyText(makeOneShotCommand(file), `Copied write + compile + run for ${file.filename}`);
-      });
-
-      document.getElementById('copyRawBtn').addEventListener('click', () => {
-        copyText(file.code, `Copied raw source code (${file.filename})`);
-      });
-
-      document.getElementById('copyCompileBtn').addEventListener('click', () => {
-        copyText(file.compile, 'Copied compile command');
-      });
-
-      document.getElementById('copyRunBtn').addEventListener('click', () => {
-        copyText(file.run, 'Copied run command');
-      });
-
-      document.getElementById('copyBothCmdBtn').addEventListener('click', () => {
-        copyText(`${file.compile} && ${file.run}`, 'Copied compile & run command');
-      });
-
-      document.getElementById('copySampleBtn').addEventListener('click', () => {
-        copyText(file.sample, 'Copied sample I/O');
-      });
-
-      document.getElementById('prevProgBtn').addEventListener('click', () => {
-        const idx = PROGRAMS.findIndex(p => p.id === prog.id);
-        const prev = PROGRAMS[(idx - 1 + PROGRAMS.length) % PROGRAMS.length];
-        selectProgram(prev.id);
-      });
-
-      document.getElementById('nextProgBtn').addEventListener('click', () => {
-        const idx = PROGRAMS.findIndex(p => p.id === prog.id);
-        const next = PROGRAMS[(idx + 1) % PROGRAMS.length];
-        selectProgram(next.id);
-      });
+      lucide.createIcons();
     }
 
-    function selectProgram(id) {
-      state.selectedProgramId = id;
-      state.selectedFileIdx = 0;
-      renderSidebar();
-      renderMain();
-      closeMobileSidebar();
-      mainContentEl.scrollTo({ top: 0, behavior: 'smooth' });
+    // ==================== RENDER: FLASHCARDS VIEW ====================
+    function rebuildFlashcardDeck(shuffle = false) {
+      let deck = ALL_FLASHCARDS.filter(c => state.fcPlatform === 'all' || c.platform === state.fcPlatform);
+      if (shuffle) {
+        deck = [...deck];
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      state.fcDeck = deck;
+      state.fcIndex = 0;
+      state.fcRevealed = false;
+      renderFlashcards();
     }
 
-    function openMobileSidebar() {
-      sidebarEl.classList.remove('-translate-x-full');
-      sidebarBackdropEl.classList.remove('hidden');
+    function renderFlashcards() {
+      const deckContainer = document.getElementById('fc-deck-container');
+      const listContainer = document.getElementById('fc-list-container');
+      const modeBtn = document.getElementById('fc-mode-toggle');
+
+      deckContainer.classList.toggle('hidden', state.fcListMode);
+      listContainer.classList.toggle('hidden', !state.fcListMode);
+      modeBtn.innerHTML = state.fcListMode
+        ? `<i data-lucide="layers" class="w-3.5 h-3.5"></i><span>Card Mode</span>`
+        : `<i data-lucide="list" class="w-3.5 h-3.5"></i><span>View All List</span>`;
+
+      if (state.fcListMode) {
+        listContainer.innerHTML = state.fcDeck.map((c, idx) => `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">P${c.programId} &middot; ${escapeHtml(c.programTitle)}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getPlatformBadgeClasses(c.platform)}">${c.platform}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">${idx + 1}. ${escapeHtml(c.q)}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300"><span class="font-semibold text-emerald-600 dark:text-emerald-400">Ans:</span> ${escapeHtml(c.a)}</p>
+          </div>
+        `).join('');
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.fcDeck.length === 0) return;
+      const card = state.fcDeck[state.fcIndex];
+      const isConfident = state.fcConfident.has(card.uid);
+
+      document.getElementById('fc-counter').textContent = `Card ${state.fcIndex + 1} of ${state.fcDeck.length}`;
+      const confidentInDeck = state.fcDeck.filter(c => state.fcConfident.has(c.uid)).length;
+      document.getElementById('fc-score-badge').textContent = `Confident: ${confidentInDeck}/${state.fcDeck.length}`;
+
+      document.getElementById('fc-program-tag').textContent = `Program ${card.programId}: ${card.programTitle}`;
+      document.getElementById('fc-platform-tag').textContent = card.platform;
+      document.getElementById('fc-question').textContent = card.q;
+      document.getElementById('fc-answer').textContent = card.a;
+
+      document.getElementById('fc-answer-box').classList.toggle('hidden', !state.fcRevealed);
+      document.getElementById('fc-tap-hint').classList.toggle('hidden', state.fcRevealed);
+      document.getElementById('fc-reveal-btn').textContent = state.fcRevealed ? 'Hide Answer' : 'Reveal Answer';
+
+      const confBtn = document.getElementById('fc-confident-btn');
+      if (isConfident) {
+        confBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white border border-emerald-600 hover:bg-emerald-700 transition-colors flex items-center gap-1.5';
+        confBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Confident</span>`;
+      } else {
+        confBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors flex items-center gap-1.5';
+        confBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Got It</span>`;
+      }
+
+      lucide.createIcons();
     }
 
-    function closeMobileSidebar() {
-      sidebarEl.classList.add('-translate-x-full');
-      sidebarBackdropEl.classList.add('hidden');
+    // ==================== RENDER: CHEAT SHEET VIEW ====================
+    function renderCheatSheet() {
+      const tbody = document.getElementById('cheatsheet-tbody');
+      tbody.innerHTML = PROGRAMS.map(p => {
+        const isMastered = state.mastered.has(p.id);
+        return `
+          <tr data-open-prog="${p.id}" class="cs-row cursor-pointer hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 transition-colors">
+            <td class="py-3 px-4 font-bold text-xs ${isMastered ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}">
+              ${isMastered ? `✓ ${p.id}` : p.id}
+            </td>
+            <td class="py-3 px-4 font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(p.title)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${getPlatformBadgeClasses(p.platform)}">${p.platform}</span>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300 font-mono">${escapeHtml(p.pins)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(p.libraries)} <span class="text-slate-400">(${escapeHtml(p.baud)})</span></td>
+            <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(p.keyLogic)}</td>
+          </tr>`;
+      }).join('');
     }
 
-    // Event delegation for sidebar items
-    programListEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-prog-id]');
-      if (btn) selectProgram(btn.dataset.progId);
+    // ==================== EVENT LISTENERS ====================
+    // View Tabs
+    document.querySelectorAll('.view-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        renderViewTabs();
+        lucide.createIcons();
+      });
+    });
+
+    // Dark Mode Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     });
 
     // Search
-    searchInputEl.addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderSidebar();
+    const searchInput = document.getElementById('program-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderProgramList();
+      renderProgramDetail();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProgramList();
+      renderProgramDetail();
     });
 
-    // Filter pills
-    filterPillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-pill');
+    // Platform Filter Pills
+    document.querySelectorAll('.platform-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.platformFilter = pill.dataset.platform;
+        renderPlatformPills();
+        renderProgramList();
+        renderProgramDetail();
+      });
+    });
+
+    // Unrevised Only Toggle
+    document.getElementById('unrevised-toggle').addEventListener('click', () => {
+      state.unrevisedOnly = !state.unrevisedOnly;
+      renderPlatformPills();
+      renderProgramList();
+      renderProgramDetail();
+    });
+
+    // Program List Delegation
+    document.getElementById('program-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.program-item');
       if (!btn) return;
-      state.filter = btn.dataset.filter;
-      document.querySelectorAll('.filter-pill').forEach(p => {
-        const isActive = p.dataset.filter === state.filter;
-        p.className = isActive
-          ? 'filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-emerald-600 text-white'
-          : 'filter-pill px-2.5 py-1 rounded-md text-xs font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
-      });
-      renderSidebar();
+      state.selectedId = Number(btn.dataset.programId);
+      renderProgramList();
+      renderProgramDetail();
     });
 
-    // Mobile sidebar controls
-    mobileMenuBtn.addEventListener('click', openMobileSidebar);
-    sidebarBackdropEl.addEventListener('click', closeMobileSidebar);
-
-    // Checklist modal
-    checklistBtn.addEventListener('click', () => checklistModal.classList.remove('hidden'));
-    closeChecklistBtn.addEventListener('click', () => checklistModal.classList.add('hidden'));
-    checklistModal.addEventListener('click', (e) => {
-      if (e.target === checklistModal) checklistModal.classList.add('hidden');
+    // Reset Progress Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state.mastered.clear();
+      saveMastered();
+      resetModal.classList.add('hidden');
+      renderProgress();
+      renderProgramList();
+      renderProgramDetail();
+      renderCheatSheet();
+      showToast('Revision progress reset');
     });
 
-    // Copy All 10 Programs setup script
-    copyAllScriptBtn.addEventListener('click', () => {
-      const blocks = ['mkdir -p cnns_lab && cd cnns_lab'];
-      PROGRAMS.forEach(p => {
-        p.files.forEach(f => {
-          blocks.push(makeCatCommand(f));
-        });
-      });
-      blocks.push('echo "All 12 files for 10 CN & NS programs created in $(pwd)!" && ls -1');
-      copyText(blocks.join('\n\n'), 'Copied all-in-one setup script for all 10 programs!');
+    // Flashcards Controls
+    document.getElementById('fc-platform-filter').addEventListener('change', (e) => {
+      state.fcPlatform = e.target.value;
+      rebuildFlashcardDeck(false);
+    });
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      rebuildFlashcardDeck(true);
+      showToast('Flashcards shuffled!');
+    });
+    document.getElementById('fc-mode-toggle').addEventListener('click', () => {
+      state.fcListMode = !state.fcListMode;
+      renderFlashcards();
+    });
+    document.getElementById('fc-card').addEventListener('click', () => {
+      state.fcRevealed = !state.fcRevealed;
+      renderFlashcards();
+    });
+    document.getElementById('fc-reveal-btn').addEventListener('click', () => {
+      state.fcRevealed = !state.fcRevealed;
+      renderFlashcards();
+    });
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+      state.fcRevealed = false;
+      renderFlashcards();
+    });
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+      state.fcRevealed = false;
+      renderFlashcards();
+    });
+    document.getElementById('fc-confident-btn').addEventListener('click', () => {
+      const card = state.fcDeck[state.fcIndex];
+      if (!card) return;
+      if (state.fcConfident.has(card.uid)) {
+        state.fcConfident.delete(card.uid);
+      } else {
+        state.fcConfident.add(card.uid);
+      }
+      renderFlashcards();
     });
 
-    // Theme toggle
-    themeToggleBtn.addEventListener('click', () => {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      try { localStorage.setItem('cnns_theme', isDark ? 'dark' : 'light'); } catch (_) {}
-    });
-
-    // Keyboard shortcuts
+    // Keyboard shortcuts for flashcards
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInputEl) {
+      if (state.view !== 'flashcards' || state.fcListMode) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
         e.preventDefault();
-        searchInputEl.focus();
-      } else if (e.key === 'Escape') {
-        checklistModal.classList.add('hidden');
-        closeMobileSidebar();
+        state.fcRevealed = !state.fcRevealed;
+        renderFlashcards();
+      } else if (e.code === 'ArrowRight') {
+        state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+        state.fcRevealed = false;
+        renderFlashcards();
+      } else if (e.code === 'ArrowLeft') {
+        state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+        state.fcRevealed = false;
+        renderFlashcards();
       }
     });
 
-    // Init theme
-    try {
-      const saved = localStorage.getItem('cnns_theme');
-      if (saved === 'light') document.documentElement.classList.remove('dark');
-    } catch (_) {}
+    // Cheat Sheet row click -> jump to program
+    document.getElementById('cheatsheet-tbody').addEventListener('click', (e) => {
+      const row = e.target.closest('.cs-row');
+      if (!row) return;
+      state.selectedId = Number(row.dataset.openProg);
+      state.platformFilter = 'all';
+      state.unrevisedOnly = false;
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      state.view = 'programs';
+      renderViewTabs();
+      renderPlatformPills();
+      renderProgramList();
+      renderProgramDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
-    // Initial render
-    renderSidebar();
-    renderMain();
+    document.getElementById('print-sheet-btn').addEventListener('click', () => window.print());
+
+    // ==================== INITIALIZE ====================
+    renderProgress();
+    renderViewTabs();
+    renderPlatformPills();
+    renderProgramList();
+    renderProgramDetail();
+    renderFlashcards();
+    renderCheatSheet();
+    lucide.createIcons();
   </script>
 </body>
 </html>
+```
